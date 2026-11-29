@@ -953,6 +953,7 @@
 #include "RetroArch\vhs\shaders\vhs_mpalko\VhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDef.h"
 #include "RetroArch\vhs\shaders\vhs_mpalko\VhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDef.h"
 #include "RetroArch\warp\shaders\WarpShadersDilationShaderDef.h"
+#include "RetroArch\extras\shaders\ExtrasShadersFakehdrShaderDef.h"
 // %SHADER_INCLUDE%
 
 #include "RetroArch\anti-aliasing\shaders\smaa\AntiAliasingShadersSmaaAreaTexTextureDef.h"
@@ -3342,6 +3343,7 @@
 #include "RetroArch\vhs\VhsVhs_and_crt_godotPresetDef.h"
 #include "RetroArch\vhs\VhsVhs_mpalkoPresetDef.h"
 #include "RetroArch\warp\WarpDilationPresetDef.h"
+#include "RetroArch\extras\ExtrasFakeHDRPresetDef.h"
 // %PRESET_INCLUDE%
 
 namespace RetroArch
@@ -5493,6 +5495,7 @@ new VhsVHSProPresetDef(),
 new VhsVhs_and_crt_godotPresetDef(),
 new VhsVhs_mpalkoPresetDef(),
 new WarpDilationPresetDef(),
+new ExtrasFakeHDRPresetDef(),
 // %PRESET_CLASS%
 };
 
@@ -6451,6 +6454,7 @@ std::vector<CachedShader> CachedShaders() {
  cached.emplace_back(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDefs::sVertexHash, RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDefs::sVertexByteCode, sizeof(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDefs::sVertexByteCode)); cached.emplace_back(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDefs::sFragmentHash, RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDefs::sFragmentByteCode, sizeof(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass0ShaderDefs::sFragmentByteCode));
  cached.emplace_back(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDefs::sVertexHash, RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDefs::sVertexByteCode, sizeof(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDefs::sVertexByteCode)); cached.emplace_back(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDefs::sFragmentHash, RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDefs::sFragmentByteCode, sizeof(RetroArchVhsShadersVhs_mpalkoVhs_mpalko_pass1ShaderDefs::sFragmentByteCode));
  cached.emplace_back(RetroArchWarpShadersDilationShaderDefs::sVertexHash, RetroArchWarpShadersDilationShaderDefs::sVertexByteCode, sizeof(RetroArchWarpShadersDilationShaderDefs::sVertexByteCode)); cached.emplace_back(RetroArchWarpShadersDilationShaderDefs::sFragmentHash, RetroArchWarpShadersDilationShaderDefs::sFragmentByteCode, sizeof(RetroArchWarpShadersDilationShaderDefs::sFragmentByteCode));
+ cached.emplace_back(RetroArchExtrasShadersFakehdrShaderDefs::sVertexHash, RetroArchExtrasShadersFakehdrShaderDefs::sVertexByteCode, sizeof(RetroArchExtrasShadersFakehdrShaderDefs::sVertexByteCode)); cached.emplace_back(RetroArchExtrasShadersFakehdrShaderDefs::sFragmentHash, RetroArchExtrasShadersFakehdrShaderDefs::sFragmentByteCode, sizeof(RetroArchExtrasShadersFakehdrShaderDefs::sFragmentByteCode));
 // %SHADER_CACHE%
     return cached;
 }
