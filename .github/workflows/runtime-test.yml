@@ -22,6 +22,12 @@ jobs:
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "presets/crt-plus-signal" -Shader "crt-geom-deluxe-ntsc-adaptive" -Px 2 -Tag crt2
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1
         Get-Content out\result.txt
+    - name: Check Extras (FakeHDR loaded from the built-in library)
+      shell: powershell
+      run: |
+        if (-not (Select-String -Path out\result.txt -Pattern ', FakeHDR, 1px' -SimpleMatch -Quiet)) {
+          Write-Error "FakeHDR (category extras) was not loaded"; exit 1 }
+        "FakeHDR loaded."
     - uses: actions/upload-artifact@v4
       if: always()
       with:
