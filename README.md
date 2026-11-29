@@ -2,10 +2,12 @@
 
 > **Unofficial fork.** WinGlass is based on [ShaderGlass](https://github.com/mausimus/ShaderGlass) 1.3.2 by mausimus, but it is **not** ShaderGlass and is not affiliated with, endorsed or supported by ShaderGlass or its author. Please report problems with WinGlass **only here** ([Issues](https://github.com/lumen-tools/WinGlass/issues)), never to ShaderGlass.
 
-WinGlass is an overlay for running RetroArch (slang) shaders on top of the Windows desktop, a window or a capture device, with two additions:
+WinGlass is an overlay for running RetroArch (slang) shaders on top of the Windows desktop, a window or a capture device, with these additions:
 
 - **Bilinear Filter** (*Processing > Bilinear Filter*): when the captured image is scaled down to the shader input (*Pixel Size*), WinGlass averages the whole area of each source pixel (n×n bilinear taps, n = 2–8 depending on the scale) instead of reading a single point. With an emulator that scales up without filtering, this gives a result close to "bilinear filtering in the emulator" and removes the mosaic pattern at non-integer pixel sizes. The shader chain itself is unchanged. With the toggle off, WinGlass processes the image like ShaderGlass 1.3.2.
 - **Custom Pixel Size** (*Input > Pixel Size > Custom...*): any pixel size from 1.00 to 20.00 with two decimals (e.g. 4.65; comma or dot). It is shown in the title bar and saved in profiles.
+- **Extras** (category *extras* in *Shader > Choose from Library...*): presets that come with WinGlass:
+  - **FakeHDR:** a slang port of FakeHDR from [SweetFX](https://github.com/CeeJayDK/SweetFX) by CeeJay.dk (MIT). It mimics an HDR look – more depth and local contrast – without a depth buffer, for any game or app. It works at full resolution: set *Pixel Size* to **x1**. Sliders: Power, Radius 1, Radius 2 (stronger and brighter).
 
 Everything else works like ShaderGlass 1.3.2.
 
@@ -29,13 +31,18 @@ Visual Studio 2022 (C++ desktop workload), open `ShaderGlass.sln` and build *Rel
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`): raising `VERSION` on `main` builds `WinGlass.exe` and `WineCap.dll` (Linux capture library for Wine/Proton) and publishes `WinGlass-<version>-win-x64.zip`.
 
+The Extras presets live in `Extras/`. The workflow *Generate Extras shaders* (`.github/workflows/gen-extras.yml`) precompiles them with ShaderGen into the built-in library on a branch.
+
 The changes compared to ShaderGlass 1.3.2 are documented in [FORK_CHANGES.md](FORK_CHANGES.md). Source files that were changed carry a note at the top that they are not the original ShaderGlass source. Internal names (project, folder and class names such as `ShaderGlass.sln`, `ShaderGlass/`, `ShaderGlass::`) were kept to make it easier to compare with the original source.
 
 ## Credits and license
 
-- **ShaderGlass** by mausimus, Copyright (C) 2021-2025 mausimus, GPL-3.0: WinGlass is a modified version of ShaderGlass 1.3.2. All original code, the user interface and the shader library integration are his work.
-- **RetroArch / libretro slang-shaders** ([libretro/slang-shaders](https://github.com/libretro/slang-shaders)): the bundled shaders, licensed by their respective authors. The shader library built into WinGlass was prepared and precompiled by mausimus for ShaderGlass and is included unchanged. WinGlass does not download anything; your own shaders are imported from disk.
+- **ShaderGlass** by mausimus and contributors, Copyright (C) 2021-2025 mausimus, GPL-3.0: WinGlass is a modified version of ShaderGlass 1.3.2. All original code, the user interface, WineCap and the shader library integration are his work.
+- **RetroArch / libretro slang-shaders** ([libretro/slang-shaders](https://github.com/libretro/slang-shaders)): the bundled shaders, including Mega Bezel, licensed by their respective authors (see the original files). The shader library built into WinGlass was prepared and precompiled by mausimus for ShaderGlass and is included unchanged, except for the added *extras* category. WinGlass does not download anything; your own shaders are imported from disk.
+- **[Retro Crisis GDV-NTSC](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)** (GPL-3.0) and the **[Sonkun](https://forums.libretro.com/t/new-sonkun-crt-guest-advanced-hd-presets-thread/39091)** presets: part of the built-in library (categories *retro-crisis* and *sonkun*), licensed by their authors.
+- **FakeHDR** (category *extras*): from [SweetFX](https://github.com/CeeJayDK/SweetFX) by Christian Cann Schuldt Jensen ~ CeeJay.dk, MIT license (`Extras/LICENSE-SweetFX.txt`, also in the release zip). Ported to slang for WinGlass.
 - **glslang** and **SPIRV-Cross** (Khronos Group): shader compilation.
+- **Windows capture helpers** in `ShaderGlass/Util` by Robert Mikhayelyan (MIT, see `ShaderGlass/Util/LICENSE`) and the **WIC texture loader / screen grab** code from Microsoft's DirectXTK (MIT) in `ShaderGlass/WIC`.
 
 Modifications (C) 2026 lumen-tools. WinGlass was developed with the help of Claude (AI); the modifications are provided as-is, without warranty.
 

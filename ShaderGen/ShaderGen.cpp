@@ -3,6 +3,9 @@ ShaderGen: shader precompiler for ShaderGlass
 Copyright (C) 2021-2025 mausimus (mausimus.net)
 https://github.com/mausimus/ShaderGlass
 GNU General Public License v3.0
+
+Modified for WinGlass by lumen-tools, 2026: this file is NOT the original ShaderGlass source.
+WinGlass is an unofficial fork of ShaderGlass: https://github.com/lumen-tools/WinGlass
 */
 
 #include "ShaderGen.h"
@@ -397,7 +400,12 @@ void populateShaderTemplate(SourceShaderDef def, ofstream& log)
         }
         else if(line.starts_with("%HEADER"))
         {
-            if(info.className.find("RetroCrisis") != string::npos)
+            if(info.className.rfind("Extras", 0) == 0)
+            {
+                outfile << "WinGlass Extras shader " << info.category << " / " << info.shaderName << " from WinGlass Extras (" << def.input.generic_string() << "):" << endl;
+                outfile << _exUrl << endl;
+            }
+            else if(info.className.find("RetroCrisis") != string::npos)
             {
                 outfile << "ShaderGlass shader " << info.category << " / " << info.shaderName << " imported from RetroCrisis:" << endl;
                 outfile << _rcUrl << endl;
@@ -557,7 +565,12 @@ void populatePresetTemplate(
         }
         else if(line.starts_with("%HEADER"))
         {
-            if(info.className.find("RetroCrisis") != string::npos)
+            if(info.className.rfind("Extras", 0) == 0)
+            {
+                outfile << "WinGlass Extras preset " << info.category << " / " << info.shaderName << " from WinGlass Extras (" << input.generic_string() << "):" << endl;
+                outfile << _exUrl << endl;
+            }
+            else if(info.className.find("RetroCrisis") != string::npos)
             {
                 outfile << "ShaderGlass preset " << info.category << " / " << info.shaderName << " imported from RetroCrisis:" << endl;
                 outfile << _rcUrl << endl;

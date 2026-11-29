@@ -3,6 +3,9 @@ ShaderGen: shader precompiler for ShaderGlass
 Copyright (C) 2021-2025 mausimus (mausimus.net)
 https://github.com/mausimus/ShaderGlass
 GNU General Public License v3.0
+
+Modified for WinGlass by lumen-tools, 2026: this file is NOT the original ShaderGlass source.
+WinGlass is an unofficial fork of ShaderGlass: https://github.com/lumen-tools/WinGlass
 */
 
 #pragma once
@@ -47,6 +50,7 @@ const char*      _raUrl = "https://github.com/libretro/slang-shaders/blob/a4f3ae
 const char*      _mbUrl = "https://github.com/libretro/slang-shaders/blob/a4f3aeec04fcb2624ec6df5dd17e38f9b575eab9/bezel/Mega_Bezel";
 const char*      _skUrl = "https://forums.libretro.com/t/new-sonkun-crt-guest-advanced-hd-presets-thread/39091";
 const char*      _rcUrl = "https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC";
+const char*      _exUrl = "https://github.com/lumen-tools/WinGlass/tree/main/Extras";
 bool             _force = false;
 bool             _tools = false;
 filesystem::path outputPath;

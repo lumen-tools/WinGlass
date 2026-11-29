@@ -2,10 +2,11 @@
 
 Basis: **ShaderGlass v1.3.2** von mausimus (Tag `v1.3.2`, Commit `c9001490`).
 
-WinGlass ist ein inoffizieller, umbenannter Fork. Er fügt genau zwei Funktionen hinzu:
+WinGlass ist ein inoffizieller, umbenannter Fork. Er fügt zwei Funktionen und eigene Presets hinzu:
 
 1. **Bilinear Filter**: Schalter unter *Processing*
 2. **Custom Pixel Size**: freie Pixel Size mit 2 Nachkommastellen unter *Input → Pixel Size → Custom...*
+3. **Extras**: eigene Presets (z. B. FakeHDR) in der eingebauten Bibliothek, Kategorie `extras` (Abschnitt 4)
 
 Dazu kommt die Umbenennung zu WinGlass (Abschnitt 3), wie von mausimus für öffentliche Forks gewünscht. Alles andere ist Original-ShaderGlass. Die Datei beschreibt die Änderungen so genau, dass man sie in eine neuere ShaderGlass-Version wieder einbauen kann.
 
@@ -80,7 +81,8 @@ git apply --3way fork-patches/2-custom-pixel-size.patch
 6. **Basisversion nachziehen:** „ShaderGlass 1.3.2“ in Help-Menü (`IDM_ABOUT2`), `Misc/README.txt`, `README.md` und oben in dieser Datei auf die neue Version ändern. `fork-patches/` gegen den neuen Tag neu erzeugen (`git diff vX.Y.Z HEAD -- ShaderGlass/ ':!ShaderGlass/ShaderGlass.rc'`, aufgeteilt nach Funktion).
 7. **WinGlass-Version:** `VERSION` erhöhen und in `ShaderGlass.rc` mitziehen: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion` und Help-Menü „WinGlass vX“.
 8. **Testen:** GitHub Actions → *Runtime test* → *Run workflow* (`.github/workflows/runtime-test.yml`, Skripte in `ci/`). Er baut WinGlass auf Windows, prüft Menü-Reihenfolge, Häkchen, Bilinear Filter (Bild ändert sich an/aus) und Custom Pixel Size. Im Log müssen `[menu] toggle … : 0 -> 8 -> 0` und bei jedem Test `mean abs diff 1-off vs 3-off = 0` stehen.
-9. Auf `main` mergen, dann erzeugt die Änderung an `VERSION` das Release.
+9. **Extras:** Wenn mausimus `ShaderGlass/Shaders/RetroArch.h` neu erzeugt hat, fehlen dort die Einträge der Kategorie `extras`. Dann auf dem Update-Branch den Workflow *Generate Extras shaders* starten (Abschnitt 4), er trägt sie wieder ein. Im Runtime test muss die Zeile `[fakehdr1]` erscheinen.
+10. Auf `main` mergen, dann erzeugt die Änderung an `VERSION` das Release.
 
 ---
 
@@ -242,6 +244,31 @@ mausimus hat für öffentliche Forks gebeten: Projekt überall umbenennen, keine
 - **Kennzeichnung:** Jede gegenüber v1.3.2 geänderte Datei trägt oben den Hinweis „Modified for WinGlass by lumen-tools, 2026: this file is NOT the original ShaderGlass source.“ Der Original-Copyright-Kopf von mausimus bleibt unverändert darüber.
 - **Bewusst nicht umbenannt (intern, nicht sichtbar):** Projekt-, Ordner-, Datei- und Klassennamen (`ShaderGlass.sln`, `ShaderGlass/`, `class ShaderGlass`, `IDC_SHADERGLASS` usw.), damit Vergleiche mit dem Original einfach bleiben.
 - **Eigenes Programmsymbol:** `ShaderGlass/WinGlass.ico` (Fenster mit Röhrenbildschirm) ersetzt `ShaderGlass.ico` und `small.ico` von mausimus (`ShaderGlass.rc`, `.vcxproj`, `.vcxproj.filters`).
+
+## 4. Extras (eigene Presets)
+
+### Was es ist
+
+Presets, die mit WinGlass ausgeliefert werden, in der eingebauten Bibliothek unter der Kategorie **`extras`** (*Shader → Choose from Library...*). Dieselben Presets liefern auch MacGlass und DeckGlass im Ordner *Extras* aus.
+
+| Preset | Herkunft | Lizenz |
+|---|---|---|
+| **FakeHDR** | slang-Port von `FakeHDR.fx` aus [SweetFX](https://github.com/CeeJayDK/SweetFX) von CeeJay.dk. Rechnung 1:1, Abtastung wie im Original (bilinear, Rand-Clamping). | MIT, Text in `Extras/shaders/fakehdr.slang` und `Extras/LICENSE-SweetFX.txt` |
+
+### Dateien
+
+- `Extras/`: die Quellen (`FakeHDR.slangp`, `shaders/fakehdr.slang`, `LICENSE-SweetFX.txt`).
+- `ShaderGlass/Shaders/RetroArch/extras/`: von ShaderGen vorkompilierte Dateien (D3D-Bytecode), **nicht von Hand ändern**, sondern neu erzeugen.
+- `ShaderGlass/Shaders/RetroArch.h`: ShaderGen trägt dort die Includes, den Cache und die Preset-Klasse ein.
+- `.github/workflows/gen-extras.yml`: baut ShaderGen auf Windows, kopiert `Extras/` nach `Scripts/slang-shaders/extras/`, ruft `ShaderGen.exe -force extras\<Preset>.slangp` auf und committet das Ergebnis auf denselben Branch. Läuft bei Pushes auf Branches außer `main`, die `Extras/` ändern, oder von Hand.
+- Release-Zip: `LICENSE-SweetFX-FakeHDR.txt` (`release.yml`).
+- Runtime test: `-Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1` (`runtime-test.yml`).
+
+### Ein Preset ändern oder hinzufügen
+
+1. Auf einem Branch die Dateien in `Extras/` ändern oder ergänzen und pushen.
+2. Der Workflow *Generate Extras shaders* committet die erzeugten Dateien auf den Branch.
+3. *Runtime test* auf dem Branch laufen lassen, dann auf `main` mergen.
 
 ## Weitere Fork-spezifische Dinge (keine Funktionen)
 

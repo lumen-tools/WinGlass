@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches-ignore: [main]
-    paths: ['Extras/**', '.github/workflows/gen-extras.yml']
+    paths: ['Extras/**', 'ShaderGen/**', '.github/workflows/gen-extras.yml']
 
 permissions:
   contents: write

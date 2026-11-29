@@ -8,6 +8,8 @@ https://github.com/lumen-tools/WinGlass/issues
 Changes compared to ShaderGlass 1.3.2:
 - Processing > Bilinear Filter
 - Input > Pixel Size > Custom...
+- Extras: FakeHDR (Shader > Choose from Library..., category "extras";
+  use Pixel Size x1)
 
 Based on ShaderGlass, Copyright (C) 2021-2025 mausimus.
 Modifications (C) 2026 lumen-tools, developed with the help of Claude (AI).
@@ -15,3 +17,9 @@ Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 Includes RetroArch/libretro shader library
 https://github.com/libretro/slang-shaders
+(with Mega Bezel, Retro Crisis GDV-NTSC and Sonkun presets,
+licensed by their respective authors)
+
+FakeHDR (Extras): from SweetFX by Christian Cann Schuldt Jensen ~ CeeJay.dk,
+MIT license (see LICENSE-SweetFX-FakeHDR.txt)
+https://github.com/CeeJayDK/SweetFX
