@@ -1,0 +1,39 @@
+name: Generate Extras shaders
+
+# Precompiles the presets in Extras/ (e.g. FakeHDR) with ShaderGen into WinGlass'
+# built-in shader library (category "extras") and uploads the generated files as an
+# artifact "extras-generated". They are then reviewed and committed by hand.
+# Runs on pushes to branches other than main that change Extras/, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['Extras/**', '.github/workflows/gen-extras.yml']
+
+jobs:
+  generate:
+    runs-on: windows-2022
+    steps:
+    - uses: actions/checkout@v4
+    - uses: microsoft/setup-msbuild@v2
+    - name: Build ShaderGen
+      run: msbuild /m /p:Configuration=Release /p:Platform=x64 ShaderGlass.sln /t:ShaderGen
+    - name: Generate
+      shell: pwsh
+      working-directory: Scripts
+      run: |
+        New-Item -ItemType Directory -Force slang-shaders\extras | Out-Null
+        Copy-Item -Recurse -Force ..\Extras\* slang-shaders\extras\
+        Get-ChildItem slang-shaders\extras -Filter *.slangp | ForEach-Object {
+          & ..\x64\Release\ShaderGen.exe -force "extras\$($_.Name)"
+        }
+        Get-ChildItem temp -Filter *.log | ForEach-Object { Get-Content $_.FullName }
+        git -C .. status --short
+        git -C .. diff --stat
+    - uses: actions/upload-artifact@v4
+      with:
+        name: extras-generated
+        path: |
+          ShaderGlass/Shaders/RetroArch.h
+          ShaderGlass/Shaders/RetroArch/extras/
+          Scripts/temp/*.log
