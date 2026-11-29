@@ -1,14 +1,17 @@
 name: Generate Extras shaders
 
 # Precompiles the presets in Extras/ (e.g. FakeHDR) with ShaderGen into WinGlass'
-# built-in shader library (category "extras") and uploads the generated files as an
-# artifact "extras-generated". They are then reviewed and committed by hand.
-# Runs on pushes to branches other than main that change Extras/, or by hand.
+# built-in shader library (category "extras") and commits the generated files to the
+# same branch. Runs on pushes to branches other than main that change Extras/, or by hand
+# (Actions > Generate Extras shaders > Run workflow, on a branch). Merge the branch afterwards.
 on:
   workflow_dispatch:
   push:
     branches-ignore: [main]
     paths: ['Extras/**', '.github/workflows/gen-extras.yml']
+
+permissions:
+  contents: write
 
 jobs:
   generate:
@@ -30,10 +33,14 @@ jobs:
         Get-ChildItem temp -Filter *.log | ForEach-Object { Get-Content $_.FullName }
         git -C .. status --short
         git -C .. diff --stat
-    - uses: actions/upload-artifact@v4
-      with:
-        name: extras-generated
-        path: |
-          ShaderGlass/Shaders/RetroArch.h
-          ShaderGlass/Shaders/RetroArch/extras/
-          Scripts/temp/*.log
+    - name: Commit generated files
+      shell: pwsh
+      run: |
+        git config user.name lumen-tools
+        git config user.email 157735627+lumen-tools@users.noreply.github.com
+        git add ShaderGlass/Shaders/RetroArch.h ShaderGlass/Shaders/RetroArch/extras
+        git diff --cached --quiet
+        if ($LASTEXITCODE -ne 0) {
+          git commit -m "Regenerate Extras shaders (ShaderGen)"
+          git push origin HEAD:${{ github.ref_name }}
+        } else { "No changes." }
