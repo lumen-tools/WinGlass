@@ -1,6 +1,6 @@
 /*
-ShaderGlass shader extras/shaders\fakehdr imported from RetroArch:
-https://github.com/libretro/slang-shaders/blob/a4f3aeec04fcb2624ec6df5dd17e38f9b575eab9/extras/shaders/fakehdr.slang
+WinGlass Extras shader extras/shaders / fakehdr from WinGlass Extras (extras/shaders/fakehdr.slang):
+https://github.com/lumen-tools/WinGlass/tree/main/Extras
 See original file for full credits and usage license with excerpts below. 
 This file is auto-generated, do not modify directly.
 
