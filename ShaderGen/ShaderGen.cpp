@@ -400,7 +400,12 @@ void populateShaderTemplate(SourceShaderDef def, ofstream& log)
         }
         else if(line.starts_with("%HEADER"))
         {
-            if(info.className.rfind("Extras", 0) == 0)
+            if(info.className.rfind("LolaRetro", 0) == 0)
+            {
+                outfile << "WinGlass shader " << info.category << " / " << info.shaderName << " imported from Lola Retro (" << def.input.generic_string() << "):" << endl;
+                outfile << _lrUrl << endl;
+            }
+            else if(info.className.rfind("Extras", 0) == 0)
             {
                 outfile << "WinGlass Extras shader " << info.category << " / " << info.shaderName << " from WinGlass Extras (" << def.input.generic_string() << "):" << endl;
                 outfile << _exUrl << endl;
@@ -460,7 +465,12 @@ void populateTextureTemplate(SourceTextureDef def, ofstream& log)
             continue;
         if(line.starts_with("%HEADER"))
         {
-            if(info.className.find("RetroCrisis") != string::npos)
+            if(info.className.rfind("LolaRetro", 0) == 0)
+            {
+                outfile << "WinGlass texture " << info.category << " / " << info.shaderName << " imported from Lola Retro (" << def.input.generic_string() << "):" << endl;
+                outfile << _lrUrl << endl;
+            }
+            else if(info.className.find("RetroCrisis") != string::npos)
             {
                 outfile << "ShaderGlass texture " << info.category << " / " << info.shaderName << " imported from RetroCrisis:" << endl;
                 outfile << _rcUrl << endl;
@@ -565,7 +575,12 @@ void populatePresetTemplate(
         }
         else if(line.starts_with("%HEADER"))
         {
-            if(info.className.rfind("Extras", 0) == 0)
+            if(info.className.rfind("LolaRetro", 0) == 0)
+            {
+                outfile << "WinGlass preset " << info.category << " / " << info.shaderName << " imported from Lola Retro (" << input.generic_string() << "):" << endl;
+                outfile << _lrUrl << endl;
+            }
+            else if(info.className.rfind("Extras", 0) == 0)
             {
                 outfile << "WinGlass Extras preset " << info.category << " / " << info.shaderName << " from WinGlass Extras (" << input.generic_string() << "):" << endl;
                 outfile << _exUrl << endl;

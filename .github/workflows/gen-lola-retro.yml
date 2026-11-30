@@ -1,0 +1,73 @@
+name: Generate Lola Retro shaders
+
+# Precompiles Lola Retro (https://github.com/zoran123456/lola-retro, MIT) with ShaderGen into
+# WinGlass' built-in shader library, category "lola-retro" (shown under RetroArch Library, like
+# retro-crisis), and commits the generated files to the same branch. The HDR presets are left
+# out: they write HDR10 themselves and WinGlass outputs SDR.
+# Runs on pushes to branches other than main that change this workflow or ShaderGen, or by hand
+# (Actions > Generate Lola Retro shaders > Run workflow, on a branch). Merge the branch afterwards.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['.github/workflows/gen-lola-retro.yml', 'ShaderGen/**']
+
+permissions:
+  contents: write
+
+env:
+  # Lola Retro version that is precompiled (commit of zoran123456/lola-retro)
+  LOLA_RETRO_REF: f18b4190d853ca2024430f0c57d03ef74c368bb6
+
+jobs:
+  generate:
+    runs-on: windows-2022
+    steps:
+    - uses: actions/checkout@v4
+    - uses: microsoft/setup-msbuild@v2
+    - name: Build ShaderGen
+      run: msbuild /m /p:Configuration=Release /p:Platform=x64 ShaderGlass.sln /t:ShaderGen
+    - name: Fetch Lola Retro
+      shell: pwsh
+      run: |
+        git init -q "$env:RUNNER_TEMP\lola-retro"
+        git -C "$env:RUNNER_TEMP\lola-retro" remote add origin https://github.com/zoran123456/lola-retro.git
+        git -C "$env:RUNNER_TEMP\lola-retro" fetch -q --depth 1 origin $env:LOLA_RETRO_REF
+        git -C "$env:RUNNER_TEMP\lola-retro" checkout -q FETCH_HEAD
+        New-Item -ItemType Directory -Force Scripts\slang-shaders | Out-Null
+        Remove-Item -Recurse -Force Scripts\slang-shaders\lola-retro -ErrorAction SilentlyContinue
+        Copy-Item -Recurse "$env:RUNNER_TEMP\lola-retro\shaders\lola-retro" Scripts\slang-shaders\lola-retro
+        Remove-Item -Recurse -Force Scripts\slang-shaders\lola-retro\hdr
+        "presets: $((Get-ChildItem -Recurse Scripts\slang-shaders\lola-retro -Filter *.slangp).Count)"
+    - name: Generate
+      shell: pwsh
+      working-directory: Scripts
+      run: |
+        $root = (Resolve-Path slang-shaders).Path
+        $presets = Get-ChildItem -Recurse slang-shaders\lola-retro -Filter *.slangp | Sort-Object FullName
+        $failed = @()
+        foreach ($p in $presets) {
+          # forward slashes: the category becomes "lola-retro/systems/curved" etc.
+          $rel = $p.FullName.Substring($root.Length + 1).Replace('\', '/')
+          & ..\x64\Release\ShaderGen.exe $rel
+          if ($LASTEXITCODE -ne 0) { $failed += $rel }
+        }
+        New-Item -ItemType Directory -Force ..\ci | Out-Null
+        $log = @("Lola Retro $env:LOLA_RETRO_REF", "presets: $($presets.Count)", "ShaderGen failures: $($failed.Count)") + $failed
+        $log += "generated PresetDefs: $((Get-ChildItem -Recurse ..\ShaderGlass\Shaders\RetroArch\lola-retro -Filter *PresetDef.h -ErrorAction SilentlyContinue).Count)"
+        $log += "--- warnings/errors from ShaderGen logs ---"
+        Get-ChildItem temp -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object {
+          Get-Content $_.FullName | Where-Object { $_ -match '(?i)error|warn|fail' } | Select-Object -First 200 }
+        $log | ForEach-Object { $_ } | Out-File -Encoding utf8 ..\ci\gen-lola-retro.log
+        Get-Content ..\ci\gen-lola-retro.log
+    - name: Commit generated files
+      shell: pwsh
+      run: |
+        git config user.name lumen-tools
+        git config user.email 157735627+lumen-tools@users.noreply.github.com
+        git add ShaderGlass/Shaders/RetroArch.h ShaderGlass/Shaders/RetroArch/lola-retro ci/gen-lola-retro.log
+        git diff --cached --quiet
+        if ($LASTEXITCODE -ne 0) {
+          git commit -m "Generate Lola Retro shaders (ShaderGen)"
+          git push origin HEAD:${{ github.ref_name }}
+        } else { "No changes." }
