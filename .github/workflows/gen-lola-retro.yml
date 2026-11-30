@@ -2,7 +2,8 @@ name: Generate Lola Retro shaders
 
 # Precompiles Lola Retro (https://github.com/zoran123456/lola-retro, MIT) with ShaderGen into
 # WinGlass' built-in shader library, category "lola-retro" (shown under RetroArch Library, like
-# retro-crisis), and commits the generated files to the same branch. The HDR presets are left
+# retro-crisis; subfolders joined to fit the two-level browser, e.g. "lola-retro/lite-systems-curved"),
+# and commits the generated files to the same branch. The HDR presets are left
 # out: they write HDR10 themselves and WinGlass outputs SDR.
 # Runs on pushes to branches other than main that change this workflow or ShaderGen, or by hand
 # (Actions > Generate Lola Retro shaders > Run workflow, on a branch). Merge the branch afterwards.
@@ -36,8 +37,20 @@ jobs:
         git -C "$env:RUNNER_TEMP\lola-retro" checkout -q FETCH_HEAD
         New-Item -ItemType Directory -Force Scripts\slang-shaders | Out-Null
         Remove-Item -Recurse -Force Scripts\slang-shaders\lola-retro -ErrorAction SilentlyContinue
-        Copy-Item -Recurse "$env:RUNNER_TEMP\lola-retro\shaders\lola-retro" Scripts\slang-shaders\lola-retro
-        Remove-Item -Recurse -Force Scripts\slang-shaders\lola-retro\hdr
+        # WinGlass' browser shows two levels below "RetroArch Library", so the preset folders are
+        # joined with "-" (lite/systems/curved -> lite-systems-curved); presets then point to ../shaders/
+        $src = "$env:RUNNER_TEMP\lola-retro\shaders\lola-retro"
+        $dst = "Scripts\slang-shaders\lola-retro"
+        New-Item -ItemType Directory -Force $dst | Out-Null
+        Copy-Item -Recurse "$src\shaders" "$dst\shaders"
+        Get-ChildItem -Recurse $src -Filter *.slangp | Where-Object { $_.FullName -notmatch '\\hdr\\' } | ForEach-Object {
+          $relDir = $_.DirectoryName.Substring($src.Length + 1)
+          $folder = $relDir.Replace('\', '-')
+          New-Item -ItemType Directory -Force "$dst\$folder" | Out-Null
+          $text = (Get-Content $_.FullName -Raw) -replace '(\.\./)+shaders/', '../shaders/'
+          Set-Content -NoNewline -Encoding utf8NoBOM "$dst\$folder\$($_.Name)" $text
+        }
+        Get-ChildItem $dst -Directory | ForEach-Object { "$($_.Name): $((Get-ChildItem $_.FullName -Filter *.slangp).Count)" }
         "presets: $((Get-ChildItem -Recurse Scripts\slang-shaders\lola-retro -Filter *.slangp).Count)"
     - name: Generate
       shell: pwsh

@@ -281,18 +281,19 @@ Presets, die mit WinGlass ausgeliefert werden, in der eingebauten Bibliothek unt
 
 ### Was es ist
 
-Die CRT-Shader [Lola Retro](https://github.com/zoran123456/lola-retro) von Zoki (MIT), vorkompiliert in der eingebauten Bibliothek, Kategorie **`lola-retro`** mit Unterkategorien (`lola-retro/systems/curved`, `lola-retro/lite/flat` …). Sie erscheinen unter *RetroArch Library → lola-retro*, genau wie *retro-crisis*. Dieselben Presets liefern MacGlass und DeckGlass im Ordner *Lola_Retro* aus. Die HDR-Presets fehlen absichtlich: Sie schreiben selbst HDR10, WinGlass gibt SDR aus.
+Die CRT-Shader [Lola Retro](https://github.com/zoran123456/lola-retro) von Zoki (MIT), vorkompiliert in der eingebauten Bibliothek, Kategorie **`lola-retro`** mit Unterkategorien (`lola-retro/systems-curved`, `lola-retro/lite-flat` …). Sie erscheinen unter *RetroArch Library → lola-retro*, genau wie *retro-crisis*. Der Browser zeigt nur zwei Ebenen, deshalb werden die Lola-Ordner mit „-“ zusammengezogen (`lite/systems/curved` → `lite-systems-curved`), wie mausimus es bei Mega Bezel gemacht hat. WinGlass 1.4.0 hatte noch verschachtelte Kategorien. `LoadProfile()` wandelt solche alten Kategorien in Profilen automatisch um. Dieselben Presets liefern MacGlass und DeckGlass im Ordner *Lola_Retro* aus. Die HDR-Presets fehlen absichtlich: Sie schreiben selbst HDR10, WinGlass gibt SDR aus.
 
 ### Dateien
 
-- `.github/workflows/gen-lola-retro.yml`: holt Lola Retro in der Version `LOLA_RETRO_REF` (Commit), kopiert `shaders/lola-retro` ohne `hdr/` nach `Scripts/slang-shaders/lola-retro/`, ruft ShaderGen für jedes Preset auf (Pfad mit `/`, damit die Kategorie `lola-retro/…` heißt) und committet `ShaderGlass/Shaders/RetroArch/lola-retro/`, `RetroArch.h` und das Protokoll `ci/gen-lola-retro.txt` auf denselben Branch.
+- `.github/workflows/gen-lola-retro.yml`: holt Lola Retro in der Version `LOLA_RETRO_REF` (Commit), kopiert `shaders/lola-retro` ohne `hdr/` nach `Scripts/slang-shaders/lola-retro/` (Ordner mit „-“ zusammengezogen, Shader-Pfade in den Presets auf `../shaders/` angepasst), ruft ShaderGen für jedes Preset auf (Pfad mit `/`, damit die Kategorie `lola-retro/…` heißt) und committet `ShaderGlass/Shaders/RetroArch/lola-retro/`, `RetroArch.h` und das Protokoll `ci/gen-lola-retro.txt` auf denselben Branch.
 - `ShaderGen/ShaderGen.cpp` / `.h`: Kopfkommentar „imported from Lola Retro“ mit Link `_lrUrl` für Klassen, die mit `LolaRetro` beginnen.
 - `Misc/LICENSE-LolaRetro.txt`: die MIT-Lizenz von Lola Retro, kommt als `LICENSE-LolaRetro.txt` in die Release-Zip (`release.yml`).
-- Runtime test: `lola-retro/systems/curved` / `snes` und `lola-retro/super-lite/curved` / `consumer-tv-composite`.
+- `ShaderGlass/ShaderWindow.cpp`, `LoadProfile()`: alte Kategorie `lola-retro/a/b/c` → `lola-retro/a-b-c`.
+- Runtime test: `lola-retro/systems-curved` / `snes`, `lola-retro/super-lite-curved` / `consumer-tv-composite` und ein altes Profil mit `lola-retro/lite/systems/flat` / `playstation`.
 
 ### Neue Lola-Retro-Version übernehmen
 
-1. Auf einem Branch `LOLA_RETRO_REF` in `gen-lola-retro.yml` auf den neuen Commit setzen (und `Misc/LICENSE-LolaRetro.txt` prüfen), vorher `ShaderGlass/Shaders/RetroArch/lola-retro/` löschen und die `LolaRetro`-Zeilen aus `RetroArch.h` entfernen.
+1. Auf einem Branch `LOLA_RETRO_REF` in `gen-lola-retro.yml` auf den neuen Commit setzen (und `Misc/LICENSE-LolaRetro.txt` prüfen), vorher `ShaderGlass/Shaders/RetroArch/lola-retro/` löschen und alle `LolaRetro`-Zeilen aus `RetroArch.h` entfernen.
 2. Pushen, der Workflow erzeugt alles neu. In `ci/gen-lola-retro.txt` prüfen, dass es keine Fehler gab.
 3. *Runtime test* auf dem Branch, dann auf `main` mergen.
 

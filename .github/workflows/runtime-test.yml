@@ -21,8 +21,9 @@ jobs:
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Px 4.65 -Tag none465
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "presets/crt-plus-signal" -Shader "crt-geom-deluxe-ntsc-adaptive" -Px 2 -Tag crt2
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1
-        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/systems/curved" -Shader "snes" -Px 4 -Tag lola-snes
-        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/super-lite/curved" -Shader "consumer-tv-composite" -Px 4 -Tag lola-superlite
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/systems-curved" -Shader "snes" -Px 4 -Tag lola-snes
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/super-lite-curved" -Shader "consumer-tv-composite" -Px 4 -Tag lola-superlite
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/lite/systems/flat" -Shader "playstation" -Px 4 -Tag lola-oldprofile
         .\ci\bilinear-profile.ps1 -Exe "$PWD\x64\Release\WinGlass.exe"
         Get-Content out\result.txt
     - name: Check Extras (FakeHDR loaded from the built-in library)
@@ -35,7 +36,8 @@ jobs:
       shell: powershell
       run: |
         Select-String -Path out\result.txt -Pattern '[lola-' -SimpleMatch | ForEach-Object { $_.Line }
-        foreach ($t in @(', snes, 4px', ', consumer-tv-composite, 4px')) {
+        # lola-oldprofile: a profile saved by 1.4.0 (nested category) must still load
+        foreach ($t in @(', snes, 4px', ', consumer-tv-composite, 4px', ', playstation, 4px')) {
           if (-not (Select-String -Path out\result.txt -Pattern $t -SimpleMatch -Quiet)) {
             Write-Error "Lola Retro preset not loaded: $t"; exit 1 } }
         "Lola Retro loaded."
