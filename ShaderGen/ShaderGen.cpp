@@ -405,6 +405,11 @@ void populateShaderTemplate(SourceShaderDef def, ofstream& log)
                 outfile << "WinGlass shader " << info.category << " / " << info.shaderName << " imported from Lola Retro (" << def.input.generic_string() << "):" << endl;
                 outfile << _lrUrl << endl;
             }
+            else if(info.className.rfind("CrtVibe", 0) == 0)
+            {
+                outfile << "WinGlass shader " << info.category << " / " << info.shaderName << " from CRT Vibe, a slang port of the ReShade presets by Vilithos (" << def.input.generic_string() << "):" << endl;
+                outfile << _cvUrl << endl;
+            }
             else if(info.className.rfind("Extras", 0) == 0)
             {
                 outfile << "WinGlass Extras shader " << info.category << " / " << info.shaderName << " from WinGlass Extras (" << def.input.generic_string() << "):" << endl;
@@ -579,6 +584,11 @@ void populatePresetTemplate(
             {
                 outfile << "WinGlass preset " << info.category << " / " << info.shaderName << " imported from Lola Retro (" << input.generic_string() << "):" << endl;
                 outfile << _lrUrl << endl;
+            }
+            else if(info.className.rfind("CrtVibe", 0) == 0)
+            {
+                outfile << "WinGlass preset " << info.category << " / " << info.shaderName << " from CRT Vibe, a slang port of the ReShade presets by Vilithos (" << input.generic_string() << "):" << endl;
+                outfile << _cvUrl << endl;
             }
             else if(info.className.rfind("Extras", 0) == 0)
             {

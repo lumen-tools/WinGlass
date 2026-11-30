@@ -1,0 +1,64 @@
+name: Generate CRT Vibe shaders
+
+# Precompiles CRT Vibe (repo folder crt-vibe/: a slang port of the ReShade presets by Vilithos)
+# with ShaderGen into WinGlass' built-in shader library, category "crt-vibe" (shown under
+# RetroArch Library, like lola-retro), and commits the generated files to the same branch.
+# Runs on pushes to branches other than main that change crt-vibe/ or this workflow, or by hand
+# (Actions > Generate CRT Vibe shaders > Run workflow, on a branch). Merge the branch afterwards.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['.github/workflows/gen-crt-vibe.yml', 'crt-vibe/**']
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: windows-2022
+    steps:
+    - uses: actions/checkout@v4
+    - uses: microsoft/setup-msbuild@v2
+    - name: Build ShaderGen
+      run: msbuild /m /p:Configuration=Release /p:Platform=x64 ShaderGlass.sln /t:ShaderGen
+    - name: Copy CRT Vibe
+      shell: pwsh
+      run: |
+        New-Item -ItemType Directory -Force Scripts\slang-shaders | Out-Null
+        Remove-Item -Recurse -Force Scripts\slang-shaders\crt-vibe -ErrorAction SilentlyContinue
+        New-Item -ItemType Directory -Force Scripts\slang-shaders\crt-vibe | Out-Null
+        Copy-Item -Recurse crt-vibe\shaders Scripts\slang-shaders\crt-vibe\shaders
+        Copy-Item crt-vibe\*.slangp Scripts\slang-shaders\crt-vibe\
+        "presets: $((Get-ChildItem Scripts\slang-shaders\crt-vibe -Filter *.slangp).Count)"
+    - name: Generate
+      shell: pwsh
+      working-directory: Scripts
+      run: |
+        Remove-Item -Recurse -Force ..\ShaderGlass\Shaders\RetroArch\crt-vibe -ErrorAction SilentlyContinue
+        $presets = Get-ChildItem slang-shaders\crt-vibe -Filter *.slangp | Sort-Object Name
+        $failed = @()
+        foreach ($p in $presets) {
+          & ..\x64\Release\ShaderGen.exe -force "crt-vibe/$($p.Name)"
+          if ($LASTEXITCODE -ne 0) { $failed += $p.Name }
+        }
+        New-Item -ItemType Directory -Force ..\ci | Out-Null
+        $log = @("CRT Vibe", "presets: $($presets.Count)", "ShaderGen failures: $($failed.Count)") + $failed
+        $log += "generated PresetDefs: $((Get-ChildItem -Recurse ..\ShaderGlass\Shaders\RetroArch\crt-vibe -Filter *PresetDef.h -ErrorAction SilentlyContinue).Count)"
+        $log += "--- warnings/errors from ShaderGen logs ---"
+        Get-ChildItem temp -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object {
+          Get-Content $_.FullName | Where-Object { $_ -match '(?i)error|warn|fail' } | Select-Object -First 200 }
+        $log | ForEach-Object { $_ } | Out-File -Encoding utf8 ..\ci\gen-crt-vibe.txt
+        Get-Content ..\ci\gen-crt-vibe.txt
+        if ($failed.Count -gt 0) { Write-Error "ShaderGen failed for $($failed.Count) presets"; exit 1 }
+    - name: Commit generated files
+      shell: pwsh
+      run: |
+        git config user.name lumen-tools
+        git config user.email 157735627+lumen-tools@users.noreply.github.com
+        git add ShaderGlass/Shaders/RetroArch.h ShaderGlass/Shaders/RetroArch/crt-vibe ci/gen-crt-vibe.txt
+        git diff --cached --quiet
+        if ($LASTEXITCODE -ne 0) {
+          git commit -m "Generate CRT Vibe shaders (ShaderGen)"
+          git push origin HEAD:${{ github.ref_name }}
+        } else { "No changes." }

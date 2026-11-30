@@ -292,7 +292,8 @@ float4 main(PSInput input) : SV_Target0
     // footprint: captured pixels per shader-input pixel, per texture axis (rotation-safe)
     float2 fp = float2(abs(ddx(uv.x)) + abs(ddy(uv.x)), abs(ddx(uv.y)) + abs(ddy(uv.y))) * texSize;
     fp        = max(fp, 1.0);
-    int    n   = clamp((int)ceil(max(fp.x, fp.y)), 2, 8); // taps per axis
+    // taps per axis; no downscale (Pixel Size 1): read each pixel as it is
+    int    n   = max(fp.x, fp.y) <= 1.001 ? 1 : clamp((int)ceil(max(fp.x, fp.y)), 2, 8);
     float2 stp = fp / n / texSize;                       // tap spacing in UV
 
     float4 acc = 0;

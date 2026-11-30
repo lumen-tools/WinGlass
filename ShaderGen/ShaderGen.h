@@ -51,6 +51,7 @@ const char*      _mbUrl = "https://github.com/libretro/slang-shaders/blob/a4f3ae
 const char*      _skUrl = "https://forums.libretro.com/t/new-sonkun-crt-guest-advanced-hd-presets-thread/39091";
 const char*      _rcUrl = "https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC";
 const char*      _exUrl = "https://github.com/lumen-tools/WinGlass/tree/main/Extras";
+const char*      _cvUrl = "https://github.com/lumen-tools/WinGlass/tree/main/crt-vibe";
 const char*      _lrUrl = "https://github.com/zoran123456/lola-retro";
 bool             _force = false;
 bool             _tools = false;
