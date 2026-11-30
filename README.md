@@ -15,7 +15,7 @@ Additions compared to ShaderGlass:
   - **curved** and **flat:** the same by device (consumer TV on composite or SCART RGB, Trinitron, studio monitor, PC monitor, Amiga 1084S …).
   - **lite-…** and **super-lite-…** (e.g. *lite-systems-curved*): the same presets, about two and three times as fast, for laptops and weaker GPUs.
   - The folders have the same names as in Lola Retro, joined with "-" (*lite/systems/curved* becomes *lite-systems-curved*), because the shader browser shows two folder levels.
-  - Set *Pixel Size* so that the image is scaled down to the game's original resolution (e.g. x4.5 for 240p on a 1080p screen), as with every CRT shader. The HDR presets of Lola Retro are not included: they write HDR10 themselves, and WinGlass outputs SDR, so they would look grey and flat.
+  - Set *Pixel Size* so that the image is scaled down to the game's original resolution (e.g. x4.5 for 240p on a 1080p screen), as with every CRT shader. For 16:9 and modern games, *pc-monitor-vga-extreme* stays sharp at a small Pixel Size; a TV preset at a small Pixel Size in fullscreen looks blurry on purpose (a composite TV cannot show that many pixels). The HDR presets of Lola Retro are not included: they write HDR10 themselves, and WinGlass outputs SDR, so they would look grey and flat.
 - **Extras** (*Shader > Choose from Library...* > **RetroArch Library > extras**, or search for the name): presets that come with WinGlass:
   - **FakeHDR:** a slang port of FakeHDR from [SweetFX](https://github.com/CeeJayDK/SweetFX) by CeeJay.dk (MIT). It mimics an HDR look – more depth and local contrast – without a depth buffer, for any game or app. It works at full resolution: set *Pixel Size* to **x1**. Sliders: Power, Radius 1, Radius 2 (stronger and brighter).
 

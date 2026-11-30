@@ -2,7 +2,7 @@ name: Release
 
 # Builds WinGlass.exe (Windows) and WineCap.dll (Linux/Wine) and publishes
 # WinGlass-<version>-win-x64.zip.
-# - Push to main that changes VERSION -> creates tag v<VERSION> + release
+# - Push to main that changes VERSION -> creates a draft release v<VERSION> (tag on publishing)
 # - Publishing a release manually       -> attaches the zip to that release
 # - "Run workflow" manually             -> (re)builds the zip for the given tag
 on:
@@ -96,11 +96,12 @@ jobs:
         REPO: ${{ github.repository }}
       run: |
         if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+          # always a draft: only the owner sees it until it is published after testing
           # release notes: release-notes/<version>.md if it exists, otherwise GitHub's generated notes
           if [ -f "release-notes/$V.md" ]; then
-            gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --notes-file "release-notes/$V.md"
+            gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --draft --notes-file "release-notes/$V.md"
           else
-            gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --generate-notes
+            gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --draft --generate-notes
           fi
         fi
         # remove assets from older packaging

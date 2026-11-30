@@ -281,7 +281,7 @@ Presets, die mit WinGlass ausgeliefert werden, in der eingebauten Bibliothek unt
 
 ### Was es ist
 
-Die CRT-Shader [Lola Retro](https://github.com/zoran123456/lola-retro) von Zoki (MIT), vorkompiliert in der eingebauten Bibliothek, Kategorie **`lola-retro`** mit Unterkategorien (`lola-retro/systems-curved`, `lola-retro/lite-flat` …). Sie erscheinen unter *RetroArch Library → lola-retro*, genau wie *retro-crisis*. Der Browser zeigt nur zwei Ebenen, deshalb werden die Lola-Ordner mit „-“ zusammengezogen (`lite/systems/curved` → `lite-systems-curved`), wie mausimus es bei Mega Bezel gemacht hat. WinGlass 1.4.0 hatte noch verschachtelte Kategorien. `LoadProfile()` wandelt solche alten Kategorien in Profilen automatisch um. Dieselben Presets liefern MacGlass und DeckGlass im Ordner *Lola_Retro* aus. Die HDR-Presets fehlen absichtlich: Sie schreiben selbst HDR10, WinGlass gibt SDR aus.
+Die CRT-Shader [Lola Retro](https://github.com/zoran123456/lola-retro) von Zoki (MIT), vorkompiliert in der eingebauten Bibliothek, Kategorie **`lola-retro`** mit Unterkategorien (`lola-retro/systems-curved`, `lola-retro/lite-flat` …). Sie erscheinen unter *RetroArch Library → lola-retro*, genau wie *retro-crisis*. Der Browser zeigt nur zwei Ebenen, deshalb werden die Lola-Ordner mit „-“ zusammengezogen (`lite/systems/curved` → `lite-systems-curved`), wie mausimus es bei Mega Bezel gemacht hat. Frühe Testbuilds von 1.4.0 hatten noch verschachtelte Kategorien. `LoadProfile()` wandelt solche alten Kategorien in Profilen automatisch um. Dieselben Presets liefern MacGlass und DeckGlass im Ordner *Lola_Retro* aus. Die HDR-Presets fehlen absichtlich: Sie schreiben selbst HDR10, WinGlass gibt SDR aus.
 
 ### Dateien
 

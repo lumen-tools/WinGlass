@@ -177,8 +177,8 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
             else if(key == "ShaderCategory")
             {
                 shaderCategory = value;
-                // Lola Retro: WinGlass 1.4.0 used nested categories ("lola-retro/lite/systems/curved"),
-                // since 1.4.1 they fit the two-level browser ("lola-retro/lite-systems-curved").
+                // Lola Retro: early 1.4.0 builds used nested categories ("lola-retro/lite/systems/curved"),
+                // now they fit the two-level browser ("lola-retro/lite-systems-curved").
                 if(shaderCategory.starts_with("lola-retro/"))
                 {
                     auto rest = shaderCategory.substr(11);
