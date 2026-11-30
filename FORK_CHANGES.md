@@ -99,7 +99,7 @@ Beim Herunterrechnen des aufgenommenen Bildes auf die Shader-Eingabe (Pixel Size
 - **Aus** = exakt Original-ShaderGlass.
 - Die Einstellung wird in der Registry gespeichert (`HKCU\Software\WinGlass`, Wert `Bilinear Filter`) **und seit 1.3.1 in jedem Profil** (Zeile `Bilinear "1"` bzw. `"0"`). Beim Laden eines Profils wird sie übernommen.
 - **Alte Profile ohne `Bilinear`-Zeile** (vor 1.3.1 gespeichert) bekommen den Wert aus ihrer Pixel Size: über 1 (inkl. DPI-Skalierung) = an, bei 1 = aus. Profile ohne Pixel-Size-Zeile lassen die aktuelle Einstellung unverändert. Die Profildateien selbst werden dabei nicht verändert, erst beim nächsten Speichern steht der Wert drin.
-- Bei Pixel Size 1 ist der Filter nicht völlig wirkungslos: Er mittelt 2×2 Abgriffe im Abstand eines halben Pixels und macht das Bild dadurch ganz leicht weicher.
+- Bei Pixel Size 1 (keine Verkleinerung) liest der Filter seit 1.5.0 jedes Pixel einzeln, das Bild bleibt also unverändert. Vorher mittelte er auch dort 2×2 Abgriffe und machte das Bild ganz leicht weicher. Im Shader-Code `n = max(fp.x, fp.y) <= 1.001 ? 1 : clamp(...)`.
 
 ### Änderungen Datei für Datei
 
@@ -295,6 +295,28 @@ Die CRT-Shader [Lola Retro](https://github.com/zoran123456/lola-retro) von Zoki 
 
 1. Auf einem Branch `LOLA_RETRO_REF` in `gen-lola-retro.yml` auf den neuen Commit setzen (und `Misc/LICENSE-LolaRetro.txt` prüfen), vorher `ShaderGlass/Shaders/RetroArch/lola-retro/` löschen und alle `LolaRetro`-Zeilen aus `RetroArch.h` entfernen.
 2. Pushen, der Workflow erzeugt alles neu. In `ci/gen-lola-retro.txt` prüfen, dass es keine Fehler gab.
+3. *Runtime test* auf dem Branch, dann auf `main` mergen.
+
+## 6. CRT Vibe
+
+### Was es ist
+
+Die ReShade-Presets **CRT Vibe** von Vilithos (https://www.youtube.com/watch?v=ImigqkNQC98), nach slang portiert, vorkompiliert in der eingebauten Bibliothek, Kategorie **`crt-vibe`** (13 Presets, ohne Unterordner). Für moderne Spiele bei Pixel Size 1. Dieselben Presets liefern DeckGlass und MacGlass im Ordner *CRT_Vibe* aus.
+
+Enthalten: Ports von crt-royale-reshade (GPL-2.0-or-later), LumaSharpen (MIT), Dither und NeoBloom (MIT), Deband (MIT), Bessel_Bloom (CC0, mit Kino/Bloom, MIT) und eigene Ersatz-Effekte für AmbientLight, dh_undither und KNN Denoise (deren Lizenzen erlauben keine Weitergabe in einer GPL-3.0-App). Details und Messwerte in `crt-vibe/README.md`.
+
+### Dateien
+
+- `crt-vibe/`: die Quellen (Presets, `shaders/`, `licenses/`, Generator `tools/make_presets.py`). Dieselben Dateien liegen in DeckGlass und MacGlass.
+- `.github/workflows/gen-crt-vibe.yml`: baut ShaderGen auf Windows, kopiert die Presets und `shaders/` nach `Scripts/slang-shaders/crt-vibe/`, ruft ShaderGen für jedes Preset auf und committet `ShaderGlass/Shaders/RetroArch/crt-vibe/`, `RetroArch.h` und das Protokoll `ci/gen-crt-vibe.txt` auf denselben Branch. Läuft bei Pushes auf Branches außer `main`, die `crt-vibe/` ändern, oder von Hand.
+- `ShaderGen/ShaderGen.cpp` / `.h`: Kopfkommentar „from CRT Vibe …“ mit Link `_cvUrl` für Klassen, die mit `CrtVibe` beginnen.
+- Release-Zip: die Lizenzen als `CRT-Vibe-*.txt` (`release.yml`).
+- Runtime test: `crt-vibe` / `grille-3d-modern`, `notexture-any-game`, `shadow-pixelart` bei Pixel Size 1.
+
+### CRT Vibe ändern
+
+1. Auf einem Branch die Dateien in `crt-vibe/` ändern und pushen (dieselben Änderungen auch in DeckGlass und MacGlass).
+2. Der Workflow *Generate CRT Vibe shaders* erzeugt alles neu. In `ci/gen-crt-vibe.txt` prüfen, dass es keine Fehler gab.
 3. *Runtime test* auf dem Branch, dann auf `main` mergen.
 
 ## Weitere Fork-spezifische Dinge (keine Funktionen)

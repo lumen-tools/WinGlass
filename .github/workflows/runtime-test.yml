@@ -24,6 +24,9 @@ jobs:
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/systems-curved" -Shader "snes" -Px 4 -Tag lola-snes
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/super-lite-curved" -Shader "consumer-tv-composite" -Px 4 -Tag lola-superlite
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/lite/systems/flat" -Shader "playstation" -Px 4 -Tag lola-oldprofile
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "crt-vibe" -Shader "grille-3d-modern" -Px 1 -Tag crtvibe-grille
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "crt-vibe" -Shader "notexture-any-game" -Px 1 -Tag crtvibe-notexture
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "crt-vibe" -Shader "shadow-pixelart" -Px 1 -Tag crtvibe-shadow
         .\ci\bilinear-profile.ps1 -Exe "$PWD\x64\Release\WinGlass.exe"
         Get-Content out\result.txt
     - name: Check Extras (FakeHDR loaded from the built-in library)
@@ -41,6 +44,13 @@ jobs:
           if (-not (Select-String -Path out\result.txt -Pattern $t -SimpleMatch -Quiet)) {
             Write-Error "Lola Retro preset not loaded: $t"; exit 1 } }
         "Lola Retro loaded."
+    - name: Check CRT Vibe (loaded from the built-in library)
+      shell: powershell
+      run: |
+        foreach ($t in @(', grille-3d-modern, 1px', ', notexture-any-game, 1px', ', shadow-pixelart, 1px')) {
+          if (-not (Select-String -Path out\result.txt -Pattern $t -SimpleMatch -Quiet)) {
+            Write-Error "CRT Vibe preset not loaded: $t"; exit 1 } }
+        "CRT Vibe loaded."
     - name: Check Bilinear Filter in profiles
       shell: powershell
       run: |

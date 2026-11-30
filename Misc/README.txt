@@ -8,6 +8,8 @@ https://github.com/lumen-tools/WinGlass/issues
 Changes compared to ShaderGlass 1.3.2:
 - Lola Retro CRT shaders built in (Shader > Choose from Library... >
   RetroArch Library > lola-retro)
+- CRT Vibe for modern games built in (RetroArch Library > crt-vibe;
+  use Pixel Size x1)
 - Processing > Bilinear Filter (saved in profiles)
 - Input > Pixel Size > Custom...
 - Extras: FakeHDR (Shader > Choose from Library... >
@@ -24,6 +26,14 @@ licensed by their respective authors)
 
 Lola Retro: by Zoki, MIT license (see LICENSE-LolaRetro.txt)
 https://github.com/zoran123456/lola-retro
+
+CRT Vibe: the ReShade presets by Vilithos, ported to slang (unofficial,
+not affiliated with him): https://www.youtube.com/watch?v=ImigqkNQC98
+Contains crt-royale-reshade by Alex Gunter / crt-royale by TroggleMonkey
+(GPL-2.0-or-later), LumaSharpen (SweetFX, CeeJay.dk, MIT), Dither and
+NeoBloom (FXShaders, Lucas Melo, MIT), Deband (Niklas Haas / JPulowski, MIT),
+Bessel_Bloom (Insane-Shaders, Lord of Lunacy, CC0) with parts of Kino/Bloom
+(Keijiro Takahashi, MIT) and own code (MIT); see the CRT-Vibe-*.txt files.
 
 FakeHDR (Extras): from SweetFX by Christian Cann Schuldt Jensen ~ CeeJay.dk,
 MIT license (see LICENSE-SweetFX-FakeHDR.txt)
