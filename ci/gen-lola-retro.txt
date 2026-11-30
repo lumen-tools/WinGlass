@@ -1,0 +1,5 @@
+Lola Retro f18b4190d853ca2024430f0c57d03ef74c368bb6
+presets: 198
+ShaderGen failures: 0
+generated PresetDefs: 198
+--- warnings/errors from ShaderGen logs ---
