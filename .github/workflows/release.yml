@@ -82,6 +82,7 @@ jobs:
         crlf LICENSE dist/LICENSE
         crlf Misc/CustomShader.slang dist/CustomShader.slang
         crlf Extras/LICENSE-SweetFX.txt dist/LICENSE-SweetFX-FakeHDR.txt
+        crlf Misc/LICENSE-LolaRetro.txt dist/LICENSE-LolaRetro.txt
         { echo "WinGlass v$V"; tail -n +2 Misc/README.txt; } > readme.tmp
         crlf readme.tmp dist/README.txt
         (cd dist && zip -X -9 "../WinGlass-$V-win-x64.zip" *)

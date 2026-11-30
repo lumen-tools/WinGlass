@@ -13,6 +13,7 @@ WinGlass ist ein **inoffizieller Fork von ShaderGlass** (mausimus, https://githu
 ## Wichtige Regeln
 
 - **Extras** (`Extras/`, Kategorie `extras`, z. B. FakeHDR): vorkompiliert mit dem Workflow *Generate Extras shaders*, siehe `FORK_CHANGES.md` Abschnitt 4. Nach einem Update von mausimus prüfen, ob sie noch in `RetroArch.h` stehen.
+- **Lola Retro** (Kategorie `lola-retro`, wie `retro-crisis`): vorkompiliert mit dem Workflow *Generate Lola Retro shaders*, siehe `FORK_CHANGES.md` Abschnitt 5. Auch das muss nach einem Update von mausimus noch in `RetroArch.h` stehen.
 - **Updates von mausimus** per `git merge` des neuen Tags übernehmen und danach die Checkliste in `FORK_CHANGES.md` vollständig abarbeiten. Neuerungen von ihm sind erwünscht, die drei Punkte oben haben Vorrang.
 - **`ShaderGlass/ShaderGlass.rc` ist UTF-16 LE mit BOM und CRLF.** Nur mit passender Kodierung bearbeiten (z. B. Python `decode('utf-16')` / `encode('utf-16-le')` mit BOM `\xff\xfe`). Git zeigt sie als Binärdatei.
 - **Menüpositionen:** `ShaderWindow::BuildProgramMenu()` greift per Position auf Untermenüs zu. Jeder neue Menüpunkt im Processing-Menü verschiebt die Positionen. Danach immer prüfen.

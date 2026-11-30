@@ -7,6 +7,7 @@ WinGlass ist ein inoffizieller, umbenannter Fork. Er fügt zwei Funktionen und e
 1. **Bilinear Filter**: Schalter unter *Processing*
 2. **Custom Pixel Size**: freie Pixel Size mit 2 Nachkommastellen unter *Input → Pixel Size → Custom...*
 3. **Extras**: eigene Presets (z. B. FakeHDR) in der eingebauten Bibliothek, unter *RetroArch Library → extras* (Abschnitt 4)
+4. **Lola Retro**: die Lola-Retro-Presets von Zoki (MIT), vorkompiliert unter *RetroArch Library → lola-retro*, wie *retro-crisis* (Abschnitt 5)
 
 Dazu kommt die Umbenennung zu WinGlass (Abschnitt 3), wie von mausimus für öffentliche Forks gewünscht. Alles andere ist Original-ShaderGlass. Die Datei beschreibt die Änderungen so genau, dass man sie in eine neuere ShaderGlass-Version wieder einbauen kann.
 
@@ -81,7 +82,7 @@ git apply --3way fork-patches/2-custom-pixel-size.patch
 6. **Basisversion nachziehen:** „ShaderGlass 1.3.2“ in Help-Menü (`IDM_ABOUT2`), `Misc/README.txt`, `README.md` und oben in dieser Datei auf die neue Version ändern. `fork-patches/` gegen den neuen Tag neu erzeugen (`git diff vX.Y.Z HEAD -- ShaderGlass/ ':!ShaderGlass/ShaderGlass.rc'`, aufgeteilt nach Funktion).
 7. **WinGlass-Version:** `VERSION` erhöhen und in `ShaderGlass.rc` mitziehen: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion` und Help-Menü „WinGlass vX“.
 8. **Testen:** GitHub Actions → *Runtime test* → *Run workflow* (`.github/workflows/runtime-test.yml`, Skripte in `ci/`). Er baut WinGlass auf Windows, prüft Menü-Reihenfolge, Häkchen, Bilinear Filter (Bild ändert sich an/aus) und Custom Pixel Size. Im Log müssen `[menu] toggle … : 0 -> 8 -> 0` und bei jedem Test `mean abs diff 1-off vs 3-off = 0` stehen.
-9. **Extras:** Wenn mausimus `ShaderGlass/Shaders/RetroArch.h` neu erzeugt hat, fehlen dort die Einträge der Kategorie `extras`. Dann auf dem Update-Branch den Workflow *Generate Extras shaders* starten (Abschnitt 4), er trägt sie wieder ein. Im Runtime test muss die Zeile `[fakehdr1]` erscheinen.
+9. **Extras:** Wenn mausimus `ShaderGlass/Shaders/RetroArch.h` neu erzeugt hat, fehlen dort die Einträge der Kategorie `extras`. Dann auf dem Update-Branch den Workflow *Generate Extras shaders* starten (Abschnitt 4), er trägt sie wieder ein. Im Runtime test muss die Zeile `[fakehdr1]` erscheinen. Dasselbe gilt für **Lola Retro** (Kategorie `lola-retro`): dann den Workflow *Generate Lola Retro shaders* starten (Abschnitt 5).
 10. Auf `main` mergen, dann erzeugt die Änderung an `VERSION` das Release.
 
 ---
@@ -275,6 +276,25 @@ Presets, die mit WinGlass ausgeliefert werden, in der eingebauten Bibliothek unt
 1. Auf einem Branch die Dateien in `Extras/` ändern oder ergänzen und pushen.
 2. Der Workflow *Generate Extras shaders* committet die erzeugten Dateien auf den Branch.
 3. *Runtime test* auf dem Branch laufen lassen, dann auf `main` mergen.
+
+## 5. Lola Retro
+
+### Was es ist
+
+Die CRT-Shader [Lola Retro](https://github.com/zoran123456/lola-retro) von Zoki (MIT), vorkompiliert in der eingebauten Bibliothek, Kategorie **`lola-retro`** mit Unterkategorien (`lola-retro/systems/curved`, `lola-retro/lite/flat` …). Sie erscheinen unter *RetroArch Library → lola-retro*, genau wie *retro-crisis*. Dieselben Presets liefern MacGlass und DeckGlass im Ordner *Lola_Retro* aus. Die HDR-Presets fehlen absichtlich: Sie schreiben selbst HDR10, WinGlass gibt SDR aus.
+
+### Dateien
+
+- `.github/workflows/gen-lola-retro.yml`: holt Lola Retro in der Version `LOLA_RETRO_REF` (Commit), kopiert `shaders/lola-retro` ohne `hdr/` nach `Scripts/slang-shaders/lola-retro/`, ruft ShaderGen für jedes Preset auf (Pfad mit `/`, damit die Kategorie `lola-retro/…` heißt) und committet `ShaderGlass/Shaders/RetroArch/lola-retro/`, `RetroArch.h` und das Protokoll `ci/gen-lola-retro.txt` auf denselben Branch.
+- `ShaderGen/ShaderGen.cpp` / `.h`: Kopfkommentar „imported from Lola Retro“ mit Link `_lrUrl` für Klassen, die mit `LolaRetro` beginnen.
+- `Misc/LICENSE-LolaRetro.txt`: die MIT-Lizenz von Lola Retro, kommt als `LICENSE-LolaRetro.txt` in die Release-Zip (`release.yml`).
+- Runtime test: `lola-retro/systems/curved` / `snes` und `lola-retro/super-lite/curved` / `consumer-tv-composite`.
+
+### Neue Lola-Retro-Version übernehmen
+
+1. Auf einem Branch `LOLA_RETRO_REF` in `gen-lola-retro.yml` auf den neuen Commit setzen (und `Misc/LICENSE-LolaRetro.txt` prüfen), vorher `ShaderGlass/Shaders/RetroArch/lola-retro/` löschen und die `LolaRetro`-Zeilen aus `RetroArch.h` entfernen.
+2. Pushen, der Workflow erzeugt alles neu. In `ci/gen-lola-retro.txt` prüfen, dass es keine Fehler gab.
+3. *Runtime test* auf dem Branch, dann auf `main` mergen.
 
 ## Weitere Fork-spezifische Dinge (keine Funktionen)
 

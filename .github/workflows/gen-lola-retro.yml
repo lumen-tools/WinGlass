@@ -58,14 +58,14 @@ jobs:
         $log += "--- warnings/errors from ShaderGen logs ---"
         Get-ChildItem temp -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object {
           Get-Content $_.FullName | Where-Object { $_ -match '(?i)error|warn|fail' } | Select-Object -First 200 }
-        $log | ForEach-Object { $_ } | Out-File -Encoding utf8 ..\ci\gen-lola-retro.log
-        Get-Content ..\ci\gen-lola-retro.log
+        $log | ForEach-Object { $_ } | Out-File -Encoding utf8 ..\ci\gen-lola-retro.txt
+        Get-Content ..\ci\gen-lola-retro.txt
     - name: Commit generated files
       shell: pwsh
       run: |
         git config user.name lumen-tools
         git config user.email 157735627+lumen-tools@users.noreply.github.com
-        git add ShaderGlass/Shaders/RetroArch.h ShaderGlass/Shaders/RetroArch/lola-retro ci/gen-lola-retro.log
+        git add ShaderGlass/Shaders/RetroArch.h ShaderGlass/Shaders/RetroArch/lola-retro ci/gen-lola-retro.txt
         git diff --cached --quiet
         if ($LASTEXITCODE -ne 0) {
           git commit -m "Generate Lola Retro shaders (ShaderGen)"

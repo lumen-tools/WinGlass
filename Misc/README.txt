@@ -6,6 +6,8 @@ Please report problems with WinGlass only at:
 https://github.com/lumen-tools/WinGlass/issues
 
 Changes compared to ShaderGlass 1.3.2:
+- Lola Retro CRT shaders built in (Shader > Choose from Library... >
+  RetroArch Library > lola-retro)
 - Processing > Bilinear Filter (saved in profiles)
 - Input > Pixel Size > Custom...
 - Extras: FakeHDR (Shader > Choose from Library... >
@@ -19,6 +21,9 @@ Includes RetroArch/libretro shader library
 https://github.com/libretro/slang-shaders
 (with Mega Bezel, Retro Crisis GDV-NTSC and Sonkun presets,
 licensed by their respective authors)
+
+Lola Retro: by Zoki, MIT license (see LICENSE-LolaRetro.txt)
+https://github.com/zoran123456/lola-retro
 
 FakeHDR (Extras): from SweetFX by Christian Cann Schuldt Jensen ~ CeeJay.dk,
 MIT license (see LICENSE-SweetFX-FakeHDR.txt)
