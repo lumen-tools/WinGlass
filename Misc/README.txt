@@ -6,10 +6,10 @@ Please report problems with WinGlass only at:
 https://github.com/lumen-tools/WinGlass/issues
 
 Changes compared to ShaderGlass 1.3.2:
-- Processing > Bilinear Filter
+- Processing > Bilinear Filter (saved in profiles)
 - Input > Pixel Size > Custom...
-- Extras: FakeHDR (Shader > Choose from Library..., category "extras";
-  use Pixel Size x1)
+- Extras: FakeHDR (Shader > Choose from Library... >
+  RetroArch Library > extras, or search "FakeHDR"; use Pixel Size x1)
 
 Based on ShaderGlass, Copyright (C) 2021-2025 mausimus.
 Modifications (C) 2026 lumen-tools, developed with the help of Claude (AI).

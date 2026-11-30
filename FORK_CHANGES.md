@@ -6,7 +6,7 @@ WinGlass ist ein inoffizieller, umbenannter Fork. Er fügt zwei Funktionen und e
 
 1. **Bilinear Filter**: Schalter unter *Processing*
 2. **Custom Pixel Size**: freie Pixel Size mit 2 Nachkommastellen unter *Input → Pixel Size → Custom...*
-3. **Extras**: eigene Presets (z. B. FakeHDR) in der eingebauten Bibliothek, Kategorie `extras` (Abschnitt 4)
+3. **Extras**: eigene Presets (z. B. FakeHDR) in der eingebauten Bibliothek, unter *RetroArch Library → extras* (Abschnitt 4)
 
 Dazu kommt die Umbenennung zu WinGlass (Abschnitt 3), wie von mausimus für öffentliche Forks gewünscht. Alles andere ist Original-ShaderGlass. Die Datei beschreibt die Änderungen so genau, dass man sie in eine neuere ShaderGlass-Version wieder einbauen kann.
 
@@ -96,7 +96,9 @@ Beim Herunterrechnen des aufgenommenen Bildes auf die Shader-Eingabe (Pixel Size
 - Gleicher Ansatz wie der Bilinear Filter in DeckGlass.
 - Die Shader-Kette selbst bleibt unverändert. Der Filter wirkt nur auf den Preprocess-Pass.
 - **Aus** = exakt Original-ShaderGlass.
-- Die Einstellung wird in der Registry gespeichert (`HKCU\Software\ShaderGlass`, Wert `Bilinear Filter`).
+- Die Einstellung wird in der Registry gespeichert (`HKCU\Software\WinGlass`, Wert `Bilinear Filter`) **und seit 1.3.1 in jedem Profil** (Zeile `Bilinear "1"` bzw. `"0"`). Beim Laden eines Profils wird sie übernommen.
+- **Alte Profile ohne `Bilinear`-Zeile** (vor 1.3.1 gespeichert) bekommen den Wert aus ihrer Pixel Size: über 1 (inkl. DPI-Skalierung) = an, bei 1 = aus. Profile ohne Pixel-Size-Zeile lassen die aktuelle Einstellung unverändert. Die Profildateien selbst werden dabei nicht verändert, erst beim nächsten Speichern steht der Wert drin.
+- Bei Pixel Size 1 ist der Filter nicht völlig wirkungslos: Er mittelt 2×2 Abgriffe im Abstand eines halben Pixels und macht das Bild dadurch ganz leicht weicher.
 
 ### Änderungen Datei für Datei
 
@@ -114,7 +116,11 @@ Beim Herunterrechnen des aufgenommenen Bildes auf die Shader-Eingabe (Pixel Size
 
 **`ShaderGlass/ShaderWindow.h` / `.cpp`**
 - `GetBilinearState()` / `SetBilinearState(bool)`: Registry-Wert `Bilinear Filter`, analog zu `GetKeepAwakeState()`.
-- In `WndProc` ein `case ID_PROCESSING_BILINEARFILTER`: Häkchen umschalten, Registry speichern, `m_captureOptions.bilinear` setzen, `m_captureManager.UpdateBilinear()` aufrufen.
+- `ApplyBilinearState(bool)`: schaltet den Filter: Registry speichern, Häkchen setzen, `m_captureOptions.bilinear` setzen, `m_captureManager.UpdateBilinear()` aufrufen.
+- In `WndProc` ein `case ID_PROCESSING_BILINEARFILTER`: ruft `ApplyBilinearState()` mit dem umgekehrten Häkchen-Zustand auf.
+- `SaveProfile()`: schreibt direkt nach `PixelSize` die Zeile `Bilinear "1"`/`"0"`.
+- `LoadProfile()`: liest `Bilinear` (und merkt sich den Zahlenwert von `PixelSize`). Nach `infile.close()`: fehlt `Bilinear`, gilt Pixel Size × DPI-Skalierung > 1 = an; dann `ApplyBilinearState()`.
+- Runtime test: `ci/bilinear-profile.ps1` prüft alte und neue Profile sowie das Speichern.
 - In `Create()` nach dem Keep-Awake-Block: wenn `GetBilinearState()`, dann Häkchen setzen und `m_captureOptions.bilinear = true`.
 - **Menüpositionen:** `BuildProgramMenu()` holt Untermenüs über ihre **Position** im Processing-Menü. Weil „Bilinear Filter“ davor eingefügt wird, verschiebt sich alles dahinter um +1:
 

@@ -21,6 +21,7 @@ jobs:
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Px 4.65 -Tag none465
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "presets/crt-plus-signal" -Shader "crt-geom-deluxe-ntsc-adaptive" -Px 2 -Tag crt2
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1
+        .\ci\bilinear-profile.ps1 -Exe "$PWD\x64\Release\WinGlass.exe"
         Get-Content out\result.txt
     - name: Check Extras (FakeHDR loaded from the built-in library)
       shell: powershell
@@ -28,6 +29,12 @@ jobs:
         if (-not (Select-String -Path out\result.txt -Pattern ', FakeHDR, 1px' -SimpleMatch -Quiet)) {
           Write-Error "FakeHDR (category extras) was not loaded"; exit 1 }
         "FakeHDR loaded."
+    - name: Check Bilinear Filter in profiles
+      shell: powershell
+      run: |
+        Select-String -Path out\result.txt -Pattern '[bilinear]' -SimpleMatch | ForEach-Object { $_.Line }
+        if (-not (Select-String -Path out\result.txt -Pattern '[bilinear] failures: 0' -SimpleMatch -Quiet)) {
+          Write-Error "Bilinear Filter per profile does not work as expected"; exit 1 }
     - uses: actions/upload-artifact@v4
       if: always()
       with:

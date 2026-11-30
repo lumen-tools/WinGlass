@@ -95,7 +95,12 @@ jobs:
         REPO: ${{ github.repository }}
       run: |
         if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
-          gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --generate-notes
+          # release notes: release-notes/<version>.md if it exists, otherwise GitHub's generated notes
+          if [ -f "release-notes/$V.md" ]; then
+            gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --notes-file "release-notes/$V.md"
+          else
+            gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "WinGlass $V" --generate-notes
+          fi
         fi
         # remove assets from older packaging
         for a in $(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name'); do

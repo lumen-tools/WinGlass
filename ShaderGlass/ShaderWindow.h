@@ -159,6 +159,7 @@ private:
     void         SetCustomPixelSize(float value);
     std::string  PixelSizeMnemonic() const;
     void         SetBilinearState(bool state);
+    void         ApplyBilinearState(bool bilinear);
     void         SaveRecentProfiles();
     void         LoadRecentProfiles();
     void         AddRecentProfile(const std::wstring& path);

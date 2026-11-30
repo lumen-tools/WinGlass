@@ -51,6 +51,8 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
         std::optional<std::string>                        desktopName;
         std::optional<bool>                               transparent;
         std::optional<bool>                               clone;
+        std::optional<bool>                               bilinear;
+        std::optional<float>                              profilePixelSize;
         std::vector<std::tuple<int, std::string, double>> params;
         bool                                              isImport = false;
         if(overrideInput.size())
@@ -88,6 +90,14 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
             }
             else if(key == "PixelSize")
             {
+                try
+                {
+                    profilePixelSize = std::stof(value);
+                }
+                catch(std::exception&)
+                {
+                    // ignored
+                }
                 bool found = false;
                 for(const auto& p : pixelSizes)
                 {
@@ -111,6 +121,10 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
                         // ignored
                     }
                 }
+            }
+            else if(key == "Bilinear")
+            {
+                bilinear = (value == "1");
             }
             else if(key == "DPIScaling")
             {
@@ -287,6 +301,14 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
             }
         }
         infile.close();
+
+        // Bilinear Filter is stored per profile (WinGlass). Profiles saved before WinGlass 1.3.1 have
+        // no "Bilinear" entry: they get it from their Pixel Size - on when the image is scaled down
+        // (Pixel Size incl. DPI scaling above 1, e.g. retro shaders), off at 1 (e.g. FakeHDR).
+        if(!bilinear.has_value() && profilePixelSize.has_value())
+            bilinear = profilePixelSize.value() * m_captureOptions.dpiScale > 1.01f;
+        if(bilinear.has_value())
+            ApplyBilinearState(bilinear.value());
 
         // try to find shader
         if(shaderPath.has_value() && !shaderPath.value().empty())
@@ -562,6 +584,7 @@ void ShaderWindow::SaveProfile(const std::wstring& fileName)
     std::ofstream outfile(fileName);
     outfile << "ProfileVersion " << std::quoted("1.1") << std::endl;
     outfile << "PixelSize " << std::quoted(PixelSizeMnemonic()) << std::endl;
+    outfile << "Bilinear " << std::quoted(std::to_string(m_captureOptions.bilinear)) << std::endl;
     outfile << "DPIScaling " << std::quoted(std::to_string(m_captureOptions.dpiScale != 1.0f)) << std::endl;
     if(aspectRatio.mnemonic == CUSTOM_MNEMONIC)
         outfile << "AspectRatio " << std::quoted(std::to_string(aspectRatio.r)) << std::endl;
@@ -1135,6 +1158,15 @@ void ShaderWindow::SetBilinearState(bool state)
     SaveRegistryOption(L"Bilinear Filter", state);
 }
 
+// switch the Bilinear Filter on or off: menu check mark, capture option, running shader, registry
+void ShaderWindow::ApplyBilinearState(bool bilinear)
+{
+    SetBilinearState(bilinear);
+    CheckMenuItem(m_programMenu, ID_PROCESSING_BILINEARFILTER, MF_BYCOMMAND | (bilinear ? MF_CHECKED : MF_UNCHECKED));
+    m_captureOptions.bilinear = bilinear;
+    m_captureManager.UpdateBilinear();
+}
+
 void ShaderWindow::EnableKeepAwake(bool state)
 {
     if(state)
@@ -1612,11 +1644,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
             }
             break;
         case ID_PROCESSING_BILINEARFILTER: {
-            const bool bilinear = !(GetMenuState(m_programMenu, ID_PROCESSING_BILINEARFILTER, MF_BYCOMMAND) & MF_CHECKED);
-            SetBilinearState(bilinear);
-            CheckMenuItem(m_programMenu, ID_PROCESSING_BILINEARFILTER, bilinear ? MF_CHECKED : MF_UNCHECKED);
-            m_captureOptions.bilinear = bilinear;
-            m_captureManager.UpdateBilinear();
+            ApplyBilinearState(!(GetMenuState(m_programMenu, ID_PROCESSING_BILINEARFILTER, MF_BYCOMMAND) & MF_CHECKED));
             break;
         }
         case ID_PRESENTATION_USEFLIPMODE:
