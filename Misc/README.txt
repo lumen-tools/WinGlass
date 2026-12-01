@@ -14,6 +14,8 @@ Changes compared to ShaderGlass 1.3.2:
 - Input > Pixel Size > Custom...
 - Extras: FakeHDR (Shader > Choose from Library... >
   RetroArch Library > extras, or search "FakeHDR"; use Pixel Size x1)
+- Extras: MotionBlur, makes 30/60 fps look smoother (RetroArch Library >
+  extras, or search "MotionBlur"; use Pixel Size x1)
 
 Based on ShaderGlass, Copyright (C) 2021-2025 mausimus.
 Modifications (C) 2026 lumen-tools, developed with the help of Claude (AI).
@@ -34,6 +36,10 @@ Contains crt-royale-reshade by Alex Gunter / crt-royale by TroggleMonkey
 NeoBloom (FXShaders, Lucas Melo, MIT), Deband (Niklas Haas / JPulowski, MIT),
 Bessel_Bloom (Insane-Shaders, Lord of Lunacy, CC0) with parts of Kino/Bloom
 (Keijiro Takahashi, MIT) and own code (MIT); see the CRT-Vibe-*.txt files.
+
+MotionBlur (Extras): from CShade by papadanku, BSD-3-Clause license, with a
+box downsample by Imagination Technologies, MIT (see LICENSE-CShade-MotionBlur.txt)
+https://github.com/papadanku/cshade
 
 FakeHDR (Extras): from SweetFX by Christian Cann Schuldt Jensen ~ CeeJay.dk,
 MIT license (see LICENSE-SweetFX-FakeHDR.txt)

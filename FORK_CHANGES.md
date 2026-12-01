@@ -261,15 +261,16 @@ Presets, die mit WinGlass ausgeliefert werden, in der eingebauten Bibliothek unt
 | Preset | Herkunft | Lizenz |
 |---|---|---|
 | **FakeHDR** | slang-Port von `FakeHDR.fx` aus [SweetFX](https://github.com/CeeJayDK/SweetFX) von CeeJay.dk. Rechnung 1:1, Abtastung wie im Original (bilinear, Rand-Clamping). | MIT, Text in `Extras/shaders/fakehdr.slang` und `Extras/LICENSE-SweetFX.txt` |
+| **MotionBlur** | slang-Port von `cMotionBlur.fx` aus [CShade](https://github.com/papadanku/cshade) von papadanku: Lucas-Kanade-Bildfluss über eine Bildpyramide, Unschärfe entlang der Bewegung. Die „Vorbild“-Texturen des Originals sind `PassFeedback`. Ergänzt: feststehende Stellen (HUD) bleiben scharf, doppelt erfasste Bilder behalten die Unschärfe. Ausgelassen: Bildraten-Skalierung (braucht ReShades frametime) und Debug-Quadranten. | BSD-3-Clause (CShade) plus MIT (Box-Downsample von Imagination Technologies), Text in `Extras/shaders/motionblur/mb-common.inc` und `Extras/LICENSE-CShade.txt` |
 
 ### Dateien
 
-- `Extras/`: die Quellen (`FakeHDR.slangp`, `shaders/fakehdr.slang`, `LICENSE-SweetFX.txt`).
+- `Extras/`: die Quellen (`FakeHDR.slangp`, `shaders/fakehdr.slang`, `LICENSE-SweetFX.txt`, `MotionBlur.slangp`, `shaders/motionblur/`, `LICENSE-CShade.txt`).
 - `ShaderGlass/Shaders/RetroArch/extras/`: von ShaderGen vorkompilierte Dateien (D3D-Bytecode), **nicht von Hand ändern**, sondern neu erzeugen.
 - `ShaderGlass/Shaders/RetroArch.h`: ShaderGen trägt dort die Includes, den Cache und die Preset-Klasse ein.
 - `.github/workflows/gen-extras.yml`: baut ShaderGen auf Windows, kopiert `Extras/` nach `Scripts/slang-shaders/extras/`, ruft `ShaderGen.exe -force extras\<Preset>.slangp` auf und committet das Ergebnis auf denselben Branch. Läuft bei Pushes auf Branches außer `main`, die `Extras/` ändern, oder von Hand.
-- Release-Zip: `LICENSE-SweetFX-FakeHDR.txt` (`release.yml`).
-- Runtime test: `-Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1` (`runtime-test.yml`).
+- Release-Zip: `LICENSE-SweetFX-FakeHDR.txt` und `LICENSE-CShade-MotionBlur.txt` (`release.yml`).
+- Runtime test: `-Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1` und `-Shader "MotionBlur" -Px 1 -Tag motionblur1` (`runtime-test.yml`).
 
 ### Ein Preset ändern oder hinzufügen
 

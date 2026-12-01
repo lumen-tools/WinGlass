@@ -82,6 +82,7 @@ jobs:
         crlf LICENSE dist/LICENSE
         crlf Misc/CustomShader.slang dist/CustomShader.slang
         crlf Extras/LICENSE-SweetFX.txt dist/LICENSE-SweetFX-FakeHDR.txt
+        crlf Extras/LICENSE-CShade.txt dist/LICENSE-CShade-MotionBlur.txt
         crlf Misc/LICENSE-LolaRetro.txt dist/LICENSE-LolaRetro.txt
         for f in crt-vibe/licenses/*.txt; do crlf "$f" "dist/CRT-Vibe-$(basename "$f")"; done
         { echo "WinGlass v$V"; tail -n +2 Misc/README.txt; } > readme.tmp

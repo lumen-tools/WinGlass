@@ -21,6 +21,7 @@ jobs:
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Px 4.65 -Tag none465
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "presets/crt-plus-signal" -Shader "crt-geom-deluxe-ntsc-adaptive" -Px 2 -Tag crt2
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "extras" -Shader "FakeHDR" -Px 1 -Tag fakehdr1
+        .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "extras" -Shader "MotionBlur" -Px 1 -Tag motionblur1
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/systems-curved" -Shader "snes" -Px 4 -Tag lola-snes
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/super-lite-curved" -Shader "consumer-tv-composite" -Px 4 -Tag lola-superlite
         .\ci\test.ps1 -Exe "$PWD\x64\Release\WinGlass.exe" -Cat "lola-retro/lite/systems/flat" -Shader "playstation" -Px 4 -Tag lola-oldprofile
@@ -35,6 +36,9 @@ jobs:
         if (-not (Select-String -Path out\result.txt -Pattern ', FakeHDR, 1px' -SimpleMatch -Quiet)) {
           Write-Error "FakeHDR (category extras) was not loaded"; exit 1 }
         "FakeHDR loaded."
+        if (-not (Select-String -Path out\result.txt -Pattern ', MotionBlur, 1px' -SimpleMatch -Quiet)) {
+          Write-Error "MotionBlur (category extras) was not loaded"; exit 1 }
+        "MotionBlur loaded."
     - name: Check Lola Retro (loaded from the built-in library)
       shell: powershell
       run: |
