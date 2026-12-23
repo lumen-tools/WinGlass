@@ -35,9 +35,17 @@ Additions compared to ShaderGlass:
 
 Everything else works like ShaderGlass 1.3.2.
 
-## Download
+## Install
 
-Get `WinGlass-<version>-win-x64.zip` from [Releases](https://github.com/lumen-tools/WinGlass/releases), unzip it and run `WinGlass.exe`. Windows 10 (2004 or newer) or Windows 11 is recommended.
+**Type:** **portable** Windows program, no installer (64-bit; Windows 10 2004 or newer, or Windows 11, is recommended). For the Mac there is [MacGlass](https://github.com/lumen-tools/MacGlass), for SteamOS [Decky Glass](https://github.com/lumen-tools/Decky-Glass).
+
+1. Download `WinGlass-<version>-win-x64.zip` from [Releases](https://github.com/lumen-tools/WinGlass/releases/latest).
+2. **Create a folder for it**, e.g. `C:\Tools\WinGlass`, and extract the ZIP into it: the files are not in a folder of their own inside the ZIP.
+3. Run `WinGlass.exe`. If SmartScreen warns (the program is not signed): *More info → Run anyway*.
+
+**Update:** close WinGlass and extract the new ZIP over the old files. Your settings are kept.
+
+**Uninstall:** delete the folder. The settings are not in it; [Reset WinGlass](#reset-winglass) removes them.
 
 WinGlass keeps its own settings (registry key `HKEY_CURRENT_USER\Software\WinGlass`) and its own default profile (`WinGlassDefault.sgp`), so it does not change the settings of an installed ShaderGlass.
 
