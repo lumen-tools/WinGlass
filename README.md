@@ -43,6 +43,40 @@ WinGlass keeps its own settings (registry key `HKEY_CURRENT_USER\Software\WinGla
 4. **Bilinear Filter:** turn it on under *Processing* and turn bilinear filtering **off** in the emulator, otherwise the image is smoothed twice.
 5. **Profiles** (*Processing > Save profile as... / Load profile...*) store input, pixel size, shader and parameters. Imported shaders are not kept in the shader list after a restart; a profile or *Shader > Recent imports* brings them back.
 
+## Reset settings / uninstall
+
+WinGlass has no installer. Deleting the program folder does **not** delete your settings, because Windows keeps them in two other places. That is why a freshly downloaded WinGlass still starts with the old settings.
+
+| What | Where |
+| --- | --- |
+| **Settings:** menu options (e.g. Bilinear Filter, HDR), hotkeys, window position, favorite shaders, recent profiles and imports | Registry key `HKEY_CURRENT_USER\Software\WinGlass` |
+| **Default profile:** input, pixel size, shader and parameters that load at every start. Only exists if you used *Processing > Set as default profile* | File `%LOCALAPPDATA%\WinGlassDefault.sgp` |
+
+### Reset everything
+
+1. Close WinGlass.
+2. Delete the settings: press `Win + R`, type `regedit` and press Enter. Open `HKEY_CURRENT_USER`, then `Software`, right-click **WinGlass** and choose *Delete*. Delete only this key, nothing else.
+3. Delete the default profile: press `Win + R`, type `%LOCALAPPDATA%` and press Enter. Delete the file `WinGlassDefault.sgp` in the folder that opens. If it is not there, you had no default profile.
+4. Start WinGlass. It now starts with its original settings.
+
+Or do steps 2 and 3 with two commands: close WinGlass, press `Win + R`, type `cmd`, press Enter and run these lines. A message that something was not found only means there was nothing to delete.
+
+```bat
+reg delete "HKCU\Software\WinGlass" /f
+del "%LOCALAPPDATA%\WinGlassDefault.sgp"
+```
+
+This cannot be undone. Profiles you saved yourself with *Save profile as...* are not deleted.
+
+### Reset only one thing
+
+- **WinGlass always starts with the same old shader or input:** *Processing > Remove default profile*, then restart WinGlass.
+- **The window opens in the wrong place or size:** start WinGlass once with `WinGlass.exe -reset`. This resets only the window position and size, not the other settings.
+
+### Uninstall completely
+
+Do steps 1 to 3 above, then delete the folder you unzipped WinGlass into. Profiles you saved yourself (`.sgp` files) stay where you saved them; delete them too if you no longer need them.
+
 ## Building
 
 Visual Studio 2022 (C++ desktop workload), open `ShaderGlass.sln` and build *Release | x64*. The output is `x64\Release\WinGlass.exe`.
