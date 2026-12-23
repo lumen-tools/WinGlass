@@ -45,19 +45,29 @@ WinGlass keeps its own settings (registry key `HKEY_CURRENT_USER\Software\WinGla
 
 ## Reset settings / uninstall
 
-Deleting the program folder does not delete your default profile, because it is stored in another folder. That is why a freshly downloaded WinGlass can still start with the old shader and settings.
+Deleting the program folder does not delete your settings, because Windows keeps them in two other places. That is why a freshly downloaded WinGlass still starts with the old settings.
 
-**To reset it,** close WinGlass and delete this file:
+**To reset all settings,** close WinGlass and delete these two things:
 
-```
-C:\Users\<your user name>\AppData\Local\WinGlassDefault.sgp
-```
+1. **The default profile** (shader, input, pixel size, parameters). Delete this file:
 
-WinGlass then starts again with its standard shader, input, pixel size and parameters. The file only exists if you used *Processing > Set as default profile*. `AppData` is a hidden folder: if you do not see it, turn on hidden items in the *View* menu of File Explorer.
+   ```
+   C:\Users\<your user name>\AppData\Local\WinGlassDefault.sgp
+   ```
+
+   The file only exists if you used *Processing > Set as default profile*. `AppData` is a hidden folder: if you do not see it, turn on hidden items in the *View* menu of File Explorer.
+
+2. **All other settings** (menu options such as HDR, hotkeys, favorite shaders, recent lists, window position). Open the Windows *Registry Editor* and delete this key:
+
+   ```
+   HKEY_CURRENT_USER\Software\WinGlass
+   ```
+
+   Delete only the key **WinGlass**, nothing else in the registry.
+
+WinGlass then starts like the first time. This cannot be undone. Profiles you saved yourself with *Save profile as...* are kept.
 
 **To remove the whole program,** also delete the folder you unzipped WinGlass into.
-
-Some options are not stored in a file and stay as they are: hotkeys, favorite shaders, the recent lists, window position and menu options such as HDR. You can change them back in the WinGlass menus.
 
 ## Building
 
