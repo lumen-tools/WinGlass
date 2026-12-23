@@ -43,31 +43,19 @@ WinGlass keeps its own settings (registry key `HKEY_CURRENT_USER\Software\WinGla
 4. **Bilinear Filter:** turn it on under *Processing* and turn bilinear filtering **off** in the emulator, otherwise the image is smoothed twice.
 5. **Profiles** (*Processing > Save profile as... / Load profile...*) store input, pixel size, shader and parameters. Imported shaders are not kept in the shader list after a restart; a profile or *Shader > Recent imports* brings them back.
 
-## Reset settings / uninstall
+## Reset WinGlass
 
-Deleting the program folder does not delete your settings, because Windows keeps them in two other places. That is why a freshly downloaded WinGlass still starts with the old settings.
+Windows keeps your settings even if you delete WinGlass and download it again. To make WinGlass start like the first time:
 
-**To reset all settings,** close WinGlass and delete these two things:
-
-1. **The default profile** (shader, input, pixel size, parameters). Delete this file:
-
-   ```
-   C:\Users\<your user name>\AppData\Local\WinGlassDefault.sgp
-   ```
-
-   The file only exists if you used *Processing > Set as default profile*. `AppData` is a hidden folder: if you do not see it, turn on hidden items in the *View* menu of File Explorer.
-
-2. **All other settings** (menu options such as HDR, hotkeys, favorite shaders, recent lists, window position). Open the Windows *Registry Editor* and delete this key:
+1. In WinGlass, click *Processing > Remove default profile*.
+2. Close WinGlass.
+3. Open the Windows *Registry Editor* and delete this key (only **WinGlass**, nothing else):
 
    ```
    HKEY_CURRENT_USER\Software\WinGlass
    ```
 
-   Delete only the key **WinGlass**, nothing else in the registry.
-
-WinGlass then starts like the first time. This cannot be undone. Profiles you saved yourself with *Save profile as...* are kept.
-
-**To remove the whole program,** also delete the folder you unzipped WinGlass into.
+Profiles you saved yourself with *Save profile as...* are kept.
 
 ## Building
 
