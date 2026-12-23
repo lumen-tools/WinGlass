@@ -8,6 +8,12 @@ WinGlass is an overlay for running RetroArch (slang) shaders on top of the Windo
 
 **Also comes with CRT Vibe** – a CRT look for modern, high-resolution games (phosphor mask, glow and a gently curved screen that keep the game sharp), from the ReShade presets by Vilithos, ported to slang. Use it at Pixel Size x1.
 
+<p align="center">
+  <img src="docs/images/crt-vibe.png" width="800" alt="CRT Vibe: before and after">
+  <br>
+  <sub>CRT Vibe (<code>slots-pixelart</code>) on a test picture: original on the left, with the shader on the right. This shows the shader's output, not the app's window.</sub>
+</p>
+
 Additions compared to ShaderGlass:
 
 - **Bilinear Filter** (*Processing > Bilinear Filter*): when the captured image is scaled down to the shader input (*Pixel Size*), WinGlass averages the whole area of each source pixel (n×n bilinear taps, n = 2–8 depending on the scale) instead of reading a single point; at Pixel Size x1 the picture is passed through unchanged. With an emulator that scales up without filtering, this gives a result close to "bilinear filtering in the emulator" and removes the mosaic pattern at non-integer pixel sizes. The shader chain itself is unchanged. With the toggle off, WinGlass processes the image like ShaderGlass 1.3.2. The setting is saved in each profile; profiles from before WinGlass 1.3.1 turn it on at Pixel Size above 1 and off at 1.
