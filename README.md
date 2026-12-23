@@ -49,10 +49,10 @@ Windows keeps your settings even if you delete WinGlass and download it again. T
 
 1. In WinGlass, click *Processing > Remove default profile*.
 2. Close WinGlass.
-3. Open the Windows *Registry Editor* and delete this key (only **WinGlass**, nothing else):
+3. Open *Command Prompt* from the Start menu, paste this line and press Enter. It only deletes the settings of WinGlass:
 
    ```
-   HKEY_CURRENT_USER\Software\WinGlass
+   reg delete "HKCU\Software\WinGlass" /f
    ```
 
 Profiles you saved yourself with *Save profile as...* are kept.
