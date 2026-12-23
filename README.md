@@ -43,6 +43,12 @@ Everything else works like ShaderGlass 1.3.2.
 2. **Create a folder for it**, e.g. `C:\Tools\WinGlass`, and extract the ZIP into it: the files are not in a folder of their own inside the ZIP.
 3. Run `WinGlass.exe`. If SmartScreen warns (the program is not signed): *More info → Run anyway*.
 
+**What portable means here:**
+
+- **Advantages:** no administrator rights, nothing is installed in Windows; you choose the folder, and to remove the program you delete it.
+- **Disadvantages:** no Start menu entry and no entry in Windows *Settings → Apps*; the settings are not in the folder, so copying it to another PC does not take them along (save a profile and copy that).
+- **Games:** WinGlass is a normal window that stays on top. Run games **windowed or borderless**: a game in true exclusive fullscreen covers it.
+
 **Update:** close WinGlass and extract the new ZIP over the old files. Your settings are kept.
 
 **Uninstall:** delete the folder. The settings are not in it; [Reset WinGlass](#reset-winglass) removes them.
