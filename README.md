@@ -77,6 +77,12 @@ Windows keeps your settings even if you delete WinGlass and download it again. T
 
 Profiles you saved yourself with *Save profile as...* are kept.
 
+**ShaderGlass** (the original) keeps its own settings, separate from WinGlass. To reset them, do the same in ShaderGlass (*Processing > Remove default profile*, then close it) and use this line instead:
+
+```
+reg delete "HKCU\Software\ShaderGlass" /f
+```
+
 ## Building
 
 Visual Studio 2022 (C++ desktop workload), open `ShaderGlass.sln` and build *Release | x64*. The output is `x64\Release\WinGlass.exe`.
