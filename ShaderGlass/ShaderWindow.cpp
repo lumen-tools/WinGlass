@@ -2448,6 +2448,10 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         {
             ScanWindows();
         }
+        else if(wParam == (WPARAM)m_recentMenu)
+        {
+            LoadRecentProfiles(); // files can be gone since the menu was built
+        }
         else if(wParam == (WPARAM)m_programMenu)
         {
             // Bilinear Filter only works when the image is scaled down (same limit as in its shader)
@@ -2942,6 +2946,9 @@ void ShaderWindow::LoadRecentProfiles()
     for(int p = 0; p < m_recentProfiles.size(); p++)
     {
         const auto& profile = m_recentProfiles.at(p);
+        std::error_code ec;
+        if(!std::filesystem::exists(profile, ec))
+            continue; // deleted or moved, or on a drive that is not connected now: not offered
         InsertMenu(m_recentMenu, p, MF_STRING, WM_RECENT_PROFILE(p), profile.data());
     }
 }

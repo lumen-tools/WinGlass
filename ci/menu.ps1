@@ -11,6 +11,12 @@ public static class M {
 }
 "@
 New-Item -ItemType Directory -Force out | Out-Null
+# Recent profiles: two files, one of them does not exist, the other is deleted while WinGlass runs
+$recentKey = 'HKCU:\Software\WinGlass\Recent'
+New-Item -Path $recentKey -Force | Out-Null
+$there = "$PWD\recent-there.sgp"; 'ProfileVersion "1.1"' | Set-Content -Encoding ascii $there
+Set-ItemProperty -Path $recentKey -Name '0' -Value "$PWD\recent-missing.sgp"
+Set-ItemProperty -Path $recentKey -Name '1' -Value $there
 $p = Start-Process $Exe -PassThru
 Start-Sleep 10
 $h = (Get-Process -Id $p.Id).MainWindowHandle
@@ -33,6 +39,15 @@ foreach ($id in 32909, 32942, 32912) {
 [M]::SendMessage($h, 0x111, [IntPtr]32943, [IntPtr]4650) | Out-Null
 Start-Sleep 2
 "[menu] title after custom 4.65: $((Get-Process -Id $p.Id).MainWindowTitle)" | Tee-Object -Append out\result.txt
+$recent = [M]::GetSubMenu($prog, 16)
+$sb = New-Object System.Text.StringBuilder 300
+$before = [M]::GetMenuItemCount($recent); [M]::GetMenuString($recent, 0, $sb, 300, 0x400) | Out-Null
+Remove-Item $there
+[M]::SendMessage($h, 0x117, $recent, [IntPtr]::Zero) | Out-Null   # the submenu opens
+$after = [M]::GetMenuItemCount($recent)
+$ok = $before -eq 1 -and $sb.ToString() -eq $there -and $after -eq 0
+"[menu] recent profiles: $before shown ('$($sb.ToString())'), $after after deleting it -> $(if ($ok) { 'OK' } else { 'FAIL' })" | Tee-Object -Append out\result.txt
+Remove-Item $recentKey -Recurse -ErrorAction SilentlyContinue
 # Bilinear Filter is greyed out at Pixel Size 1 (its check mark stays) and available above it (WinGlass 1.6.2)
 function Get-Grayed([int]$command, [int]$value) {
   [M]::SendMessage($h, 0x111, [IntPtr]$command, [IntPtr]$value) | Out-Null

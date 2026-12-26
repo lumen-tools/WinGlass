@@ -120,6 +120,7 @@ Beim Herunterrechnen des aufgenommenen Bildes auf die Shader-Eingabe (Pixel Size
 - `ApplyBilinearState(bool)`: schaltet den Filter: Registry speichern, Häkchen setzen, `m_captureOptions.bilinear` setzen, `m_captureManager.UpdateBilinear()` aufrufen.
 - In `WndProc` ein `case ID_PROCESSING_BILINEARFILTER`: ruft `ApplyBilinearState()` mit dem umgekehrten Häkchen-Zustand auf.
 - In `WndProc`, `case WM_INITMENUPOPUP`: beim Öffnen des Processing-Menüs wird „Bilinear Filter“ ausgegraut, wenn Pixel Size × DPI-Skalierung ≤ 1.001 ist (dort wirkt er nicht). Häkchen und gespeicherter Wert bleiben. Seit 1.6.2, geprüft in `ci/menu.ps1`.
+- *Recent profiles* zeigt nur Dateien, die es noch gibt: `LoadRecentProfiles()` lässt fehlende im Menü aus und läuft bei `WM_INITMENUPOPUP` des Untermenüs erneut. Die Liste in der Registry bleibt. Seit 1.6.2, geprüft in `ci/menu.ps1`.
 - `SaveProfile()`: schreibt direkt nach `PixelSize` die Zeile `Bilinear "1"`/`"0"`.
 - `LoadProfile()`: liest `Bilinear` (und merkt sich den Zahlenwert von `PixelSize`). Nach `infile.close()`: fehlt `Bilinear`, gilt Pixel Size × DPI-Skalierung > 1 = an; dann `ApplyBilinearState()`.
 - Runtime test: `ci/bilinear-profile.ps1` prüft alte und neue Profile sowie das Speichern.
