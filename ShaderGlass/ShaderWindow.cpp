@@ -1160,7 +1160,7 @@ std::string ShaderWindow::PixelSizeMnemonic() const
 
 bool ShaderWindow::GetBilinearState()
 {
-    return GetRegistryOption(L"Bilinear Filter", false);
+    return GetRegistryOption(L"Bilinear Filter", true);
 }
 
 void ShaderWindow::SetBilinearState(bool state)

@@ -97,7 +97,7 @@ Beim Herunterrechnen des aufgenommenen Bildes auf die Shader-Eingabe (Pixel Size
 - Gleicher Ansatz wie der Bilinear Filter in DeckGlass.
 - Die Shader-Kette selbst bleibt unverändert. Der Filter wirkt nur auf den Preprocess-Pass.
 - **Aus** = exakt Original-ShaderGlass.
-- Die Einstellung wird in der Registry gespeichert (`HKCU\Software\WinGlass`, Wert `Bilinear Filter`) **und seit 1.3.1 in jedem Profil** (Zeile `Bilinear "1"` bzw. `"0"`). Beim Laden eines Profils wird sie übernommen.
+- Die Einstellung wird in der Registry gespeichert (`HKCU\Software\WinGlass`, Wert `Bilinear Filter`) **und seit 1.3.1 in jedem Profil** (Zeile `Bilinear "1"` bzw. `"0"`). Beim Laden eines Profils wird sie übernommen. **Seit 1.6.1 ist der Filter standardmäßig an**, solange noch nichts gespeichert ist (`GetBilinearState()`, Standardwert `true`); wer ihn schon einmal geschaltet hat, behält seine Einstellung.
 - **Alte Profile ohne `Bilinear`-Zeile** (vor 1.3.1 gespeichert) bekommen den Wert aus ihrer Pixel Size: über 1 (inkl. DPI-Skalierung) = an, bei 1 = aus. Profile ohne Pixel-Size-Zeile lassen die aktuelle Einstellung unverändert. Die Profildateien selbst werden dabei nicht verändert, erst beim nächsten Speichern steht der Wert drin.
 - Bei Pixel Size 1 (keine Verkleinerung) liest der Filter seit 1.5.0 jedes Pixel einzeln, das Bild bleibt also unverändert. Vorher mittelte er auch dort 2×2 Abgriffe und machte das Bild ganz leicht weicher. Im Shader-Code `n = max(fp.x, fp.y) <= 1.001 ? 1 : clamp(...)`.
 

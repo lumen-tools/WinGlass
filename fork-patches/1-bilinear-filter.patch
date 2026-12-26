@@ -441,7 +441,7 @@ index 6c276c4a..c1f770d0 100644
  
 +bool ShaderWindow::GetBilinearState()
 +{
-+    return GetRegistryOption(L"Bilinear Filter", false);
++    return GetRegistryOption(L"Bilinear Filter", true);
 +}
 +
 +void ShaderWindow::SetBilinearState(bool state)

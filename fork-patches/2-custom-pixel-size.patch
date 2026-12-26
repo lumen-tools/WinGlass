@@ -151,7 +151,7 @@ index c1f770d0..3aabef76 100644
 +
  bool ShaderWindow::GetBilinearState()
  {
-     return GetRegistryOption(L"Bilinear Filter", false);
+     return GetRegistryOption(L"Bilinear Filter", true);
 @@ -1352,7 +1406,7 @@ void ShaderWindow::UpdateTitle()
      // update title
      if(m_captureManager.IsActive())

@@ -16,7 +16,7 @@ WinGlass is an overlay for running RetroArch (slang) shaders on top of the Windo
 
 Additions compared to ShaderGlass:
 
-- **Bilinear Filter** (*Processing > Bilinear Filter*): when the captured image is scaled down to the shader input (*Pixel Size*), WinGlass averages the whole area of each source pixel (n×n bilinear taps, n = 2–8 depending on the scale) instead of reading a single point; at Pixel Size x1 the picture is passed through unchanged. With an emulator that scales up without filtering, this gives a result close to "bilinear filtering in the emulator" and removes the mosaic pattern at non-integer pixel sizes. The shader chain itself is unchanged. With the toggle off, WinGlass processes the image like ShaderGlass 1.3.2. The setting is saved in each profile; profiles from before WinGlass 1.3.1 turn it on at Pixel Size above 1 and off at 1.
+- **Bilinear Filter** (*Processing > Bilinear Filter*): when the captured image is scaled down to the shader input (*Pixel Size*), WinGlass averages the whole area of each source pixel (n×n bilinear taps, n = 2–8 depending on the scale) instead of reading a single point; at Pixel Size x1 the picture is passed through unchanged. With an emulator that scales up without filtering, this gives a result close to "bilinear filtering in the emulator" and removes the mosaic pattern at non-integer pixel sizes. The shader chain itself is unchanged. With the toggle off, WinGlass processes the image like ShaderGlass 1.3.2. It is on by default (since 1.6.1). The setting is saved in each profile; profiles from before WinGlass 1.3.1 turn it on at Pixel Size above 1 and off at 1.
 - **Custom Pixel Size** (*Input > Pixel Size > Custom...*): any pixel size from 1.00 to 20.00 with two decimals (e.g. 4.65; comma or dot). It is shown in the title bar and saved in profiles.
 - **Lola Retro** (*Shader > Choose from Library...* > **RetroArch Library > lola-retro**, like *retro-crisis*): the [Lola Retro](https://github.com/zoran123456/lola-retro) presets by Zoki (MIT). Composite rainbow, dither blending, beam and phosphor mask – the whole CRT chain, not just scanlines.
   - **systems-curved** and **systems-flat:** one preset per system (NES, SNES, Mega Drive, PlayStation, N64, Saturn, Dreamcast, PS2, GameCube, Amiga, DOS PC, Arcade …) with the TV most people had for it. Start here.
@@ -60,7 +60,7 @@ WinGlass keeps its own settings (registry key `HKEY_CURRENT_USER\Software\WinGla
 1. **Input:** choose the desktop, a window or a capture device (*Input* menu).
 2. **Pixel Size** (*Input > Pixel Size*): how many captured pixels make up one pixel of the shader input. For an emulator that shows a game at 4× choose x4; for other factors use *Custom...*.
 3. **Shader:** *Shader > Choose from Library...*, or import your own `.slangp`/`.slang` with *Shader > Import custom...*.
-4. **Bilinear Filter:** turn it on under *Processing* and turn bilinear filtering **off** in the emulator, otherwise the image is smoothed twice.
+4. **Bilinear Filter:** it is on by default (*Processing*). Turn bilinear filtering **off** in the emulator, otherwise the image is smoothed twice.
 5. **Profiles** (*Processing > Save profile as... / Load profile...*) store input, pixel size, shader and parameters. Imported shaders are not kept in the shader list after a restart; a profile or *Shader > Recent imports* brings them back.
 
 ## Reset WinGlass

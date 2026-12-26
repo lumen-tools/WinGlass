@@ -33,6 +33,23 @@ function Run-Case([string]$name, [string]$px, [string]$bilinearLine, [int]$expec
   return $p
 }
 
+# first start, nothing saved yet: the filter is on (WinGlass 1.6.1)
+$default = Join-Path $env:LOCALAPPDATA 'WinGlassDefault.sgp'
+Remove-Item $default -ErrorAction SilentlyContinue
+Remove-ItemProperty -Path $reg -Name 'Bilinear Filter' -ErrorAction SilentlyContinue
+Start-Process $Exe
+Start-Sleep 10
+$h = (Get-Process WinGlass -ErrorAction SilentlyContinue | Select-Object -First 1).MainWindowHandle
+[B]::PostMessage($h, 0x111, [IntPtr]32919, [IntPtr]::Zero) | Out-Null   # Processing > Set as Default
+Start-Sleep 3
+$first = if (Test-Path $default) { Get-Content $default -Raw } else { '' }
+$ok = $first -match 'Bilinear "1"'
+if (-not $ok) { $script:failed++ }
+"[bilinear] first start: on -> $(if ($ok) { 'OK' } else { 'FAIL' })" | Tee-Object -Append out\result.txt
+Get-Process WinGlass -ErrorAction SilentlyContinue | Stop-Process -Force
+Remove-Item $default -ErrorAction SilentlyContinue
+Start-Sleep 2
+
 Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$PWD\ci\pattern.ps1"
 Start-Sleep 8
 
