@@ -58,6 +58,9 @@ jobs:
     - name: Check Bilinear Filter in profiles
       shell: powershell
       run: |
+        Select-String -Path out\result.txt -Pattern '[menu] Bilinear' -SimpleMatch | ForEach-Object { $_.Line }
+        if (-not (Select-String -Path out\result.txt -Pattern 'at x2: False -> OK' -SimpleMatch -Quiet)) {
+          Write-Error "Bilinear Filter is not greyed out as expected"; exit 1 }
         Select-String -Path out\result.txt -Pattern '[bilinear]' -SimpleMatch | ForEach-Object { $_.Line }
         if (-not (Select-String -Path out\result.txt -Pattern '[bilinear] failures: 0' -SimpleMatch -Quiet)) {
           Write-Error "Bilinear Filter per profile does not work as expected"; exit 1 }

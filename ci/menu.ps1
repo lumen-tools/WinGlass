@@ -33,5 +33,16 @@ foreach ($id in 32909, 32942, 32912) {
 [M]::SendMessage($h, 0x111, [IntPtr]32943, [IntPtr]4650) | Out-Null
 Start-Sleep 2
 "[menu] title after custom 4.65: $((Get-Process -Id $p.Id).MainWindowTitle)" | Tee-Object -Append out\result.txt
+# Bilinear Filter is greyed out at Pixel Size 1 (its check mark stays) and available above it (WinGlass 1.6.2)
+function Get-Grayed([int]$command, [int]$value) {
+  [M]::SendMessage($h, 0x111, [IntPtr]$command, [IntPtr]$value) | Out-Null
+  [M]::SendMessage($h, 0x117, $prog, [IntPtr]::Zero) | Out-Null   # the Processing menu opens
+  ([M]::GetMenuState($prog, 32942, 0) -band 3) -ne 0
+}
+$check = [M]::GetMenuState($prog, 32942, 0) -band 8
+$one = Get-Grayed 1024 0; $kept = ([M]::GetMenuState($prog, 32942, 0) -band 8) -eq $check
+$custom = Get-Grayed 32943 4650; $again = Get-Grayed 1024 0; $two = Get-Grayed 1025 0
+$ok = $one -and $kept -and -not $custom -and $again -and -not $two
+"[menu] Bilinear Filter greyed out at x1: $one, check mark kept: $kept, at x4.65: $custom, at x1 again: $again, at x2: $two -> $(if ($ok) { 'OK' } else { 'FAIL' })" | Tee-Object -Append out\result.txt
 Stop-Process -Id $p.Id -Force
 Start-Sleep 2

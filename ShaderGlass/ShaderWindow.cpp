@@ -2448,6 +2448,12 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         {
             ScanWindows();
         }
+        else if(wParam == (WPARAM)m_programMenu)
+        {
+            // Bilinear Filter only works when the image is scaled down (same limit as in its shader)
+            const auto scale = max(m_captureOptions.pixelWidth, m_captureOptions.pixelHeight) * m_captureOptions.dpiScale;
+            EnableMenuItem(m_programMenu, ID_PROCESSING_BILINEARFILTER, MF_BYCOMMAND | (scale > 1.001f ? MF_ENABLED : MF_GRAYED));
+        }
     }
     break;
     case WM_TIMER:

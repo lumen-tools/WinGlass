@@ -33,7 +33,7 @@ function Run-Case([string]$name, [string]$px, [string]$bilinearLine, [int]$expec
   return $p
 }
 
-# first start, nothing saved yet: the filter is on (WinGlass 1.6.1)
+# first start, nothing saved yet: the filter is on (WinGlass 1.6.2)
 $default = Join-Path $env:LOCALAPPDATA 'WinGlassDefault.sgp'
 Remove-Item $default -ErrorAction SilentlyContinue
 Remove-ItemProperty -Path $reg -Name 'Bilinear Filter' -ErrorAction SilentlyContinue
